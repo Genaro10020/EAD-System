@@ -851,6 +851,44 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                                 <span class="gs-ciclo-porcentaje">{{llevaMC}}%</span>
                             </div>
                         </div>
+                          <div v-if="metodologia=='GONHER'" class="d-flex justify-content-center">
+                            <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">G</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherG"></canvas><br>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaG}}%</label>
+                            </div>
+                            <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">O</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherO"></canvas>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaO}}%</label>
+                            </div>
+                            <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">N</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherN"></canvas>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaN}}%</label>
+                            </div>
+                            <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">H</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherH"></canvas>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaH}}%</label>
+                            </div>
+                            <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">E</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherE"></canvas>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaE}}%</label>
+                            </div>
+                              <div class="col-3 col-sm-3 d-flex justify-content-center">
+                                <div class="text-center" style="border-radius:50%; background:white; position: relative; top: 25px; left: 55px; min-height: 30px; min-width: 30px; max-height: 30px; max-width: 30px; z-index:1">
+                                    <label class="mt-1">R</label></div>
+                                <canvas style="min-height:80px; min-width:80px; max-height:80px; max-width:80px; z-index:30" id="gonherR"></canvas>
+                                <label style="margin-top:30px;font-size:0.7em">{{llevaR}}%</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -965,6 +1003,7 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                                     <option value="">Seleccione...</option>
                                     <option value="PDCA">PDCA</option>
                                     <option value="DMAIC">DMAIC</option>
+                                    <option value="GONHER">GONHER</option>
                                 </select>
                             </div>
                         </div>
