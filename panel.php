@@ -1006,7 +1006,7 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                             <div class="input-group" style="min-width:270px">
                                 <label class="input-group-text" style="font-size:0.8em">Metodología</label>
                                 <select class="form-select"
-                                    :disabled="tipo_equipo=='EAD' || existenDatosSesion==true"
+                                    :disabled="tipo_equipo=='EAD' || existenDatosSesion==true ||seguimiento_session.some(item => ['PDCA', 'DMAIC', 'GONHER'].includes(item.metodologia))"
                                     v-model="metodologia"
                                     @change="consultarAvanceEtapas()"
                                     style="font-size:0.8em">
