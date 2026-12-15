@@ -1203,7 +1203,7 @@ const app = {
             );
           }
         })
-        .cath((error) => {
+        .catch((error) => {
           console.error("Error en axios: ", error);
           this.mostrarNotificacionToast(
             "Error de conexion",
@@ -4078,6 +4078,7 @@ const app = {
                 icon: "success",
               });
             }
+            
             this.reseteandoDatos();
             this.consultarSeguimientoSession();
           } else {

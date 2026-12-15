@@ -997,7 +997,7 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                             <div class="gs-campo-inline">
                                 <label class="gs-campo-inline-label">Metodología</label>
                                 <select
-                                    :disabled="tipo_equipo=='EAD' || existenDatosSesion==true"
+                                    :disabled="tipo_equipo=='EAD' || existenDatosSesion==true ||seguimiento_session.some(item => ['PDCA', 'DMAIC', 'GONHER'].includes(item.metodologia))"
                                     v-model="metodologia"
                                     @change="consultarAvanceEtapas()">
                                     <option value="">Seleccione...</option>
