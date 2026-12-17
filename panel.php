@@ -80,7 +80,125 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </teleport>
       <img v-if="loading==true" src="img/loading.gif">
+      <nav class="nav-barra-principal">
+        <div class="nav-bloque-izquierdo">
+          <?php
+          if (isset($_SESSION['tipo_acceso']) && $_SESSION['tipo_acceso'] != 'Evaluador') {
+          ?>
+            <div v-show="verMenu=='Si' && !(tipo_usuario == 'ColaboradorLider' && (ventana == 'Graficas' || ventana == 'ScoreCard'))" class="nav-menu-wrapper">
+              <button type="button" class="nav-btn-menu" @click="toggleMenu()">
+                <i class="bi bi-list"></i>
+                <span>Menú</span>
+              </button>
 
+              <div class="nav-menu-desplegable" id="menuEAD">
+                <?php
+                if (isset($_SESSION['tipo_acceso'])) {
+
+                  if (isset($_SESSION['tipo_usuario']) && ($_SESSION['tipo_usuario'] == 'Admin' || $_SESSION['tipo_usuario'] == 'Coordinador')) {
+                ?>
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-gear-fill"></i> Configuración
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Departamentos' }" @click="ventanas('Departamentos'), toggleMenu()">
+                      Departamentos
+                    </button>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Usuarios' }" @click="ventanas('Usuarios'), toggleMenu()">
+                      Usuarios
+                    </button>
+                  <?php }
+
+                  if (isset($_SESSION['tipo_usuario']) && ($_SESSION['tipo_usuario'] == 'Admin' || $_SESSION['tipo_usuario'] == 'Coordinador') || isset($_SESSION['tipo_acceso']) && $_SESSION['tipo_acceso'] == 'Consultor') { ?>
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-diagram-3-fill"></i> Equipos alto desempeño
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Crear EAD' }" @click="ventanas('Crear EAD'), toggleMenu(), consultarColaboradores(),consultarEAD()">
+                      Crear EAD
+                    </button>
+
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-people-fill"></i> Gestión
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Gestion Sesiones' }" @click="ventanas('Gestion Sesiones'),consultarEADXID(),consultarEAD(),tomarDiaActual(),consultarCantidadFaseXEtapas(),tomarAnioActual(),semanasAnio(), toggleMenu()">
+                      Gestión de Sesiones
+                    </button>
+                  <?php }
+
+                  if (isset($_SESSION['tipo_usuario']) && ($_SESSION['tipo_usuario'] == 'Admin' || $_SESSION['tipo_usuario'] == 'Coordinador')) {
+                  ?>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Capacitaciones' }" @click="ventanas('Capacitaciones'), consultarCapacitacion(), toggleMenu()">
+                      Capacitaciones
+                    </button>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Documentos Equipos' }" @click="ventanas('Documentos Equipos'), consultarEAD(), toggleMenu()">
+                      Documentos Equipos
+                    </button>
+                  <?php
+                  }
+
+                  if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == 'Admin') {
+                  ?>
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-question-circle-fill"></i> Preguntas
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Preguntas' }" @click="ventanas('Preguntas'),consultarPreguntas(), toggleMenu()">
+                      Preguntas
+                    </button>
+
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-trophy-fill"></i> Competencias
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Crear Competencia' }" @click="ventanas('Crear Competencia'),cosultarEADxPlantaxArea(),consultarPlantasEADs(),consultarEvaludores(),consultarForos(), toggleMenu()">
+                      Foros
+                    </button>
+                  <?php }
+
+                  if (isset($_SESSION['tipo_usuario']) && ($_SESSION['tipo_usuario'] == 'Admin' || $_SESSION['tipo_usuario'] == 'Coordinador')) {
+                  ?>
+                    <div class="nav-menu-categoria">
+                      <i class="bi bi-bar-chart-line-fill"></i> Gráficos
+                    </div>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Ponderación' }" @click="ventanas('Ponderación'),consultarCriterio(),consultarPonderaciones(),consultarEAD(), toggleMenu()">
+                      Ponderación
+                    </button>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Graficas' }" @click="ventanas('Graficas'),consultarEAD(),consultarCriterios(), toggleMenu()">
+                      Gráficas
+                    </button>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'ScoreCard' }" @click="ventanas('ScoreCard'),consultarEAD(),consultarSeguimientoAsistencia(),consultarScoreCard(), toggleMenu()">
+                      Scorecard
+                    </button>
+                    <button type="button" class="nav-menu-item" :class="{ 'activo': ventana == 'Puntos' }" @click="ventanas('Puntos'), consultarCumplimientoScorecard(), toggleMenu()">
+                      Puntos
+                    </button>
+                <?php }
+                }
+                ?>
+              </div>
+            </div>
+          <?php
+          }
+          ?>
+
+          <div class="nav-indicador-ventana">
+            <span>Ventana:</span>
+            <strong>{{ ventana }}</strong>
+          </div>
+        </div>
+
+        <div class="nav-bloque-derecho">
+          <div class="nav-usuario-chip">
+            <i class="bi bi-person-circle"></i>
+            <span class="nav-usuario-nombre"><?php echo $_SESSION['nombre']; ?></span>
+            <span class="nav-usuario-rol"><?php echo $_SESSION['tipo_acceso']; ?></span>
+          </div>
+
+          <?php if ($_SESSION['tipo_acceso'] != 'ColaboradorLider') { ?>
+            <a href="index.php" class="nav-btn-salir">
+              <i class="bi bi-door-closed"></i>
+              <span>Salir</span>
+            </a>
+          <?php } ?>
+        </div>
+      </nav>
       <!---->
       <!-- <div class="col-12 col-sm-3  col-lg-2 col-xl-2 col-xxl-2 ">
                                         <button class="btn_menu" @click="ventanas('usuarios')"><b>Usuarios</b></button>
