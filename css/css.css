@@ -616,6 +616,338 @@ input.inpus-number-graficas:focus {
   font-weight: bold;
 }
 
+/* TABLAS Y COMPONENTES */
+.ui-vista {
+  padding: 1.25rem 1.5rem 2rem;
+  font-family:
+    "Inter",
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  min-height: 82vh;
+  text-align: left;
+}
+
+.ui-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #8b0f0f;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-card.ui-card-neutra {
+  border-top-color: #1e293b;
+}
+
+.ui-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.35rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ui-card-titulo {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ui-card-titulo i {
+  color: #8b0f0f;
+}
+
+.ui-card-subtitulo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+}
+
+.ui-card-body {
+  padding: 1.25rem 1.35rem;
+}
+
+.ui-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  position: relative;
+}
+
+.ui-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+}
+
+.ui-input,
+.ui-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ui-input:focus,
+.ui-select:focus {
+  border-color: #8b0f0f;
+  box-shadow: 0 0 0 3px rgba(139, 15, 15, 0.12);
+}
+
+.ui-input:disabled,
+.ui-select:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 1.15rem;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.ui-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ui-btn-primario {
+  background-color: #8b0f0f;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(139, 15, 15, 0.22);
+}
+
+.ui-btn-primario:hover {
+  background-color: #b80e0e;
+}
+
+.ui-btn-editar {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.ui-btn-editar:hover {
+  background-color: #d97706;
+}
+
+.ui-btn-exito {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.ui-btn-exito:hover {
+  background-color: #059669;
+}
+
+.ui-btn-secundario {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.ui-btn-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+.ui-acciones {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.ui-btn-tabla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.ui-btn-tabla:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.ui-btn-tabla.editar {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.ui-btn-tabla.eliminar {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* --- Badges / Etiquetas --- */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ui-badge-neutro {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.ui-badge-rojo {
+  background-color: #fef2f2;
+  color: #8b0f0f;
+  border: 1px solid #fecaca;
+}
+
+.ui-badge-verde {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.ui-badge-azul {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.ui-tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 74vh;
+}
+
+.ui-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+  background-color: #ffffff;
+}
+
+.ui-tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #8b0f0f;
+  color: #ffffff;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 0.8rem;
+  border-bottom: 2px solid #630a0a;
+  white-space: nowrap;
+}
+
+.ui-tabla thead th.centrado,
+.ui-tabla tbody td.centrado {
+  text-align: center;
+}
+
+.ui-tabla tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.ui-tabla tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.ui-tabla tbody tr:hover {
+  background-color: #fef2f2;
+}
+
+.ui-tabla tbody td,
+.ui-tabla tbody th {
+  padding: 0.8rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.ui-tabla-num {
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+}
+
+.ui-tabla-destacado {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ui-tabla-vacia {
+  text-align: center !important;
+  color: #94a3b8 !important;
+  padding: 2.25rem 1rem !important;
+  font-style: italic;
+}
+
 .btn_menu {
   box-shadow: inset 0px 1px 0px 0px #cf866c;
   background: linear-gradient(to bottom, #d0451b 5%, #bc3315 100%);
