@@ -1,19 +1,334 @@
+/* HEADER */
+
 .cabecera {
-  background: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 1) 28%,
-    rgb(184, 14, 14) 28%,
-    rgb(184, 14, 14) 70%,
-    rgba(255, 255, 255, 1) 70%
-  );
-  text-align: center;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: #ffffff;
+  padding: 0.9rem 1.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.cabecera-logo-izq,
+.cabecera-logo-der {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cabecera-logo-izq img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cabecera-logo-der img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cabecera-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  flex: 1;
 }
 
 .titulo {
-  font-family: "Onest", sans-serif;
-  color: white;
+  margin: 0;
+  font-family: "Onest", "Inter", system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.subtitulo-header {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #afacac;
+}
+
+/* NAVBAR */
+
+.nav-barra-principal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #ffffff;
+  color: #1e293b;
+  padding: 0.6rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-family:
+    "Inter",
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  z-index: 2000;
+}
+
+.nav-bloque-izquierdo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.nav-menu-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-btn-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 1rem;
+  border: 1px solid #8b0f0f;
+  border-radius: 9px;
+  background-color: #8b0f0f;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-btn-menu:hover {
+  background-color: #b80e0e;
+  border-color: #b80e0e;
+  box-shadow: 0 4px 10px rgba(139, 15, 15, 0.2);
+  transform: translateY(-1px);
+}
+
+.nav-btn-menu i {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.nav-menu-desplegable {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  width: 265px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #8b0f0f;
+  border-radius: 12px;
+  padding: 0.55rem;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  z-index: 2050;
+}
+
+.nav-menu-desplegable.show {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.15rem;
+  animation: navEntradaMenu 0.16s ease-out;
+}
+
+@keyframes navEntradaMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-menu-categoria {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem 0.25rem;
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+}
+
+.nav-menu-categoria:first-child {
+  margin-top: 0;
+  border-top: none;
+}
+
+.nav-menu-categoria i {
+  color: #8b0f0f;
+  font-size: 0.8rem;
+}
+
+.nav-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 0.52rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    padding-left 0.15s ease;
+}
+
+.nav-menu-item:hover {
+  background-color: #fef2f2;
+  color: #8b0f0f;
+  padding-left: 0.95rem;
+}
+
+.nav-menu-item.activo {
+  background-color: #fee2e2;
+  color: #8b0f0f;
+  font-weight: 700;
+}
+
+.nav-indicador-ventana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.nav-indicador-ventana strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.nav-bloque-derecho {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nav-usuario-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.nav-usuario-chip i {
+  font-size: 1.05rem;
+  color: #64748b;
+}
+
+.nav-usuario-rol {
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #8b0f0f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav-btn-salir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 0.95rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-btn-salir:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .cabecera {
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .cabecera-logo-izq img,
+  .cabecera-logo-der img {
+    height: 34px;
+  }
+
+  .titulo {
+    font-size: 1.1rem;
+  }
+
+  .subtitulo-header {
+    display: none;
+  }
+
+  .nav-barra-principal {
+    flex-wrap: wrap;
+    padding: 0.65rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .nav-indicador-ventana {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.65rem;
+  }
+
+  .nav-usuario-chip {
+    font-size: 0.75rem;
+  }
+
+  .nav-usuario-nombre {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .form-login {
