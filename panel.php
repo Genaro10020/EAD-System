@@ -224,157 +224,231 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                                     <div class="col-12 col-sm-3 col-lg-2  col-xl-2 col-xxl-2 mt-sm-0 mt-lg-2">
                                         <button class="btn_menu"  @click="ventanas('CompetenciaPlanta')" ><b>Competencia de planta</b></button>
                                     </div> -->
-      <div v-if="ventana=='Usuarios'" class="row"> <!--bloque USUARIO-->
+      <div v-if="ventana=='Usuarios'" class="ui-vista">
+        <div class="usr-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h6 class="ui-card-titulo">
+                <i class="bi bi-person-plus-fill"></i>
+                {{titulo_formulario_usuarios }}
+              </h6>
+            </div>
 
-        <div class="seccion1 col-12  col-lg-4 mt-2">
+            <div class="ui-card-body">
+              <form @submit.prevent="nuevoActualizarUsuario" method="POST">
+                <div class="ui-campo">
+                  <label class="ui-label">Nombre</label>
+                  <input
+                    type="text"
+                    class="ui-input"
+                    v-model="nombre"
+                    @input="buscarSugerencias"
+                    autocomplete="off"
+                    placeholder="Buscar colaborador..."
+                    required>
 
-          <div class="formulario col-12 mx-auto col-sm-112 col-lg-10  col-xl-8 col-xxl-6  pt-4 ps-2 pe-2 ps-lg-3  pe-lg-3  rounded shadow-sm">
-            <h6 class="text-center label-session "><b>{{titulo_formulario_usuarios}}</b></h6>
-            <form @submit.prevent="nuevoActualizarUsuario" method="POST">
-              <div class="mb-2 position-relative">
-                <label class="label-session">Nombre</label>
-                <input type="text" class="form-control" v-model="nombre" @input="buscarSugerencias" autocomplete="off" required>
+                  <ul v-if="sugerencias_colaboradores.length > 0" class="usr-sugerencias">
+                    <li
+                      v-for="sugerencia in sugerencias_colaboradores"
+                      :key="sugerencia.id"
+                      class="usr-sugerencia-item"
+                      @click="seleccionarColaborador(sugerencia)">
+                      <strong>{{ sugerencia.colaborador }}</strong>
+                      <span class="usr-sugerencia-nomina">Nómina: {{ sugerencia.numero_nomina }}</span>
+                    </li>
+                  </ul>
+                </div>
 
-                <ul v-if="sugerencias_colaboradores.length > 0" class="list-group position-absolute w-100 shadow-sm bg-white" style="z-index: 1000;">
-                  <li
-                    v-for="sugerencia in sugerencias_colaboradores"
-                    :key="sugerencia.id"
-                    class="list-group-item list-group-item-action"
-                    style="cursor: pointer"
-                    @click="seleccionarColaborador(sugerencia)">
-                    {{ sugerencia.colaborador }} - <small class="text-muted">Nómina: {{ sugerencia.numero_nomina }}</small>
-                  </li>
-                </ul>
-              </div>
+                <div class="ui-campo">
+                  <label class="ui-label">Nómina (Usuario)</label>
+                  <input type="text" class="ui-input" v-model="nomina" required disabled>
+                </div>
 
-              <div class="mb-2">
-                <label class=" label-session ">Nómina (Usuario)</label>
-                <input type="text" class="form-control" v-model="nomina" required disabled>
-              </div>
-              <div class="mb-2">
-                <label class=" label-session ">Contraseña:</label>
-                <input type="text" class="form-control" v-model="contrasena" required>
-              </div>
-              <div class="mb-2">
-                <label class="label-session">Planta</label>
-                <select v-model="selector_planta" class="form-control select">
-                  <option disabled default value="">Seleccione Planta..</option>
-                  <option v-for="planta in plantas" :value="planta.nombre">{{planta.nombre}}</option>
-                </select>
-              </div>
-              <div class="mb-2">
-                <label class="label-session ">Área</label>
-                <select v-model="selector_area" class="form-control select">
-                  <option disabled default value="">Seleccione Área..</option>
-                  <option v-for="area in areas" :value="area.nombre">{{area.nombre}}</option>
-                </select>
-              </div>
-              <div class="mb-2">
-                <label class=" label-session ">Procesos</label>
-                <select v-model="selector_subarea" class="form-control select">
-                  <option disabled default value="">Seleccione Proceso.</option>
-                  <option v-for="subarea in subareas" :value="subarea.nombre">{{subarea.nombre}}</option>
-                </select>
-              </div>
-              <div class="mb-2">
-                <label class=" label-session ">Tipo usuario</label> <label @click="datosModalTipoUsuario()"><i class="icono-mas bi bi-plus-circle p-1"></i></label>
-                <select v-model="selector_tipo_usuario" class="form-control select">
-                  <option disabled default value="">Seleccione Tipo..</option>
-                  <option v-for="tipo in tipos" :value="tipo">{{tipo}}</option>
-                </select>
-              </div>
-              <div class="mb-2">
-                <label class=" label-session ">Accesos</label>
-                <select v-model="selector_tipo_acceso" class="form-control select">
-                  <option disabled default value="">Seleccione Acceso..</option>
-                  <option v-for="acceso in tipo_accesos" :value="acceso">{{acceso}}</option>
-                </select>
-              </div>
+                <div class="ui-campo">
+                  <label class="ui-label">Contraseña</label>
+                  <input type="text" class="ui-input" v-model="contrasena" required>
+                </div>
 
-              <div class="text-center mt-3 mb-3 d-flex justify-content-evenly">
-                <button class="btn" :class="bandera_alta_o_actualizar== 1 ? 'btn-danger':'btn-warning'" type="submit">{{texto_btn_submit}}</button>
-                <button v-if="bandera_alta_o_actualizar== 2" class="btn btn-secondary" type="button" @click="actualizarUsuario('insertar')">Cancelar</button>
-              </div>
+                <div class="ui-campo">
+                  <label class="ui-label">Planta</label>
+                  <select v-model="selector_planta" class="ui-select">
+                    <option disabled default value="">Seleccione Planta..</option>
+                    <option v-for="planta in plantas" :value="planta.nombre">{{ planta.nombre }}</option>
+                  </select>
+                </div>
 
-            </form>
+                <div class="ui-campo">
+                  <label class="ui-label">Área</label>
+                  <select v-model="selector_area" class="ui-select">
+                    <option disabled default value="">Seleccione Área..</option>
+                    <option v-for="area in areas" :value="area.nombre">{{ area.nombre }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Procesos</label>
+                  <select v-model="selector_subarea" class="ui-select">
+                    <option disabled default value="">Seleccione Proceso..</option>
+                    <option v-for="subarea in subareas" :value="subarea.nombre">{{ subarea.nombre }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <div class="ui-label-row">
+                    <label class="ui-label">Tipo usuario</label>
+                    <button type="button" class="usr-btn-mas-tipo" @click="datosModalTipoUsuario()">
+                      <i class="bi bi-plus-circle-fill"></i> Gestionar
+                    </button>
+                  </div>
+                  <select v-model="selector_tipo_usuario" class="ui-select">
+                    <option disabled default value="">Seleccione Tipo..</option>
+                    <option v-for="tipo in tipos" :value="tipo">{{ tipo }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Accesos</label>
+                  <select v-model="selector_tipo_acceso" class="ui-select">
+                    <option disabled default value="">Seleccione Acceso..</option>
+                    <option v-for="acceso in tipo_accesos" :value="acceso">{{ acceso }}</option>
+                  </select>
+                </div>
+
+                <div class="usr-form-acciones">
+                  <button
+                    class="ui-btn"
+                    :class="bandera_alta_o_actualizar == 1 ? 'ui-btn-primario' : 'ui-btn-editar'"
+                    type="submit">
+                    <i class="bi" :class="bandera_alta_o_actualizar == 1 ? 'bi-floppy-fill' : 'bi-arrow-clockwise'"></i>
+                    {{ texto_btn_submit }}
+                  </button>
+                  <button
+                    v-if="bandera_alta_o_actualizar == 2"
+                    class="ui-btn ui-btn-secundario"
+                    type="button"
+                    @click="actualizarUsuario('insertar')">
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <h6 class="ui-card-titulo">
+                <i class="bi bi-people-fill"></i>
+                Usuarios Registrados
+              </h6>
+              <span class="ui-card-subtitulo">{{ usuarios.length }}</span>
+            </div>
+
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla">
+                <thead>
+                  <th class="centrado" style="width: 48px;">#</th>
+                  <th>Nombre</th>
+                  <th class="centrado">Nómina</th>
+                  <th class="centrado">Contraseña</th>
+                  <th class="centrado">Planta</th>
+                  <th>Área</th>
+                  <th>Proceso</th>
+                  <th>Tipo</th>
+                  <th class="centrado">Accesos</th>
+                  <th class="centrado" style="width: 190px;">Acciones</th>
+                </thead>
+                <tbody>
+                  <tr v-for="(usuario, index) in usuarios" :key="usuario.id || index">
+                    <th data-label="#" class="ui-tabla-destacado">{{ index + 1 }}</th>
+                    <td data-label="Nombre" class="ui-tabla-destacado">{{ usuario.nombre }}</td>
+                    <td data-label="Nómina" class="centrado">
+                      <span class="ui-badge ui-badge-neutro">{{ usuario.nomina }}</span>
+                    </td>
+                    <td data-label="Contraseña" class="centrado">{{ usuario.contrasena }}</td>
+                    <td data-label="Planta" class="centrado">{{ usuario.planta }}</td>
+                    <td data-label="Área">{{ usuario.area }}</td>
+                    <td data-label="Proceso">{{ usuario.subarea }}</td>
+                    <td data-label="Tipo">{{ usuario.tipo_usuario }}</td>
+                    <td data-label="Accesos" class="centrado">
+                      <span
+                        class="ui-badge"
+                        :class="usuario.tipo_acceso === 'Admin' ? 'ui-badge-rojo' : 'ui-badge-azul'">
+                        {{ usuario.tipo_acceso }}
+                      </span>
+                    </td>
+                    <td data-label="Acciones" class="centrado">
+                      <div v-if="bandera_alta_o_actualizar == 1" class="ui-acciones">
+                        <button
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          @click="actualizarUsuario('actualizar', usuario.id)">
+                          <i class="bi bi-pencil-fill"></i> Editar
+                        </button>
+                        <button
+                          v-if="usuario.tipo_acceso == 'Usuario'"
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarUsuario(usuario.id)">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="!usuarios || usuarios.length === 0">
+                    <td colspan="10" class="ui-tabla-vacia">
+                      No hay usuarios registrados en este momento.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div class="seccion2 col-12 col-lg-8 mt-2">
-          <div class="scroll">
-            <table class="table table-striped table-bordered border-dark ">
-              <thead class=" border-dark">
-                <tr class="text-center ">
-                  <th scope="col">#</th>
-                  <th scope="col">Nombre</th>
-                  <th scope="col">Nómina</th>
-                  <th scope="col">Contraseña</th>
-                  <th scope="col">Planta</th>
-                  <th scope="col">Área</th>
-                  <th scope="col">Proceso</th>
-                  <th scope="col">Tipo</th>
-                  <th scope="col">Accesos</th>
-                  <th scope="col">Actualizar</th>
-                  <th scope="col">Eliminar</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(usuario, index) in usuarios">
-                  <th scope="row">{{index+1}}</th>
-                  <td>{{usuario.nombre}}</td>
-                  <td class="text-center">{{usuario.nomina}}</td>
-                  <td class="text-center">{{usuario.contrasena}}</td>
-                  <td class="text-center">{{usuario.planta}}</td>
-                  <td>{{usuario.area}}</td>
-                  <td>{{usuario.subarea}}</td>
-                  <td>{{usuario.tipo_usuario}}</td>
-                  <td>{{usuario.tipo_acceso}}</td>
-                  <td class="text-center"><button v-if="bandera_alta_o_actualizar == 1" class="btn btn-warning btn-boton px-2 py-0" @click="actualizarUsuario('actualizar',usuario.id)">Actualizar</button></td>
-                  <td class="text-center"><button v-if="usuario.tipo_acceso=='Usuario' && bandera_alta_o_actualizar == 1" class="btn btn-danger btn-boton px-2 py-0" @click="eliminarUsuario(usuario.id)">Eliminar</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
 
-        <!--ModalUsuarios-->
         <div id="modalUsuarios" class="modal" tabindex="-1" role="dialog">
           <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">Tipo de Usuario</h5>
-                <button type="button" class="btn-close" @click="cerrarModal()" aria-label="Close"></button>
+                <button type="button" class="btn-close" @click="$event.target.blur(); cerrarModal()" aria-label="Close"></button>
               </div>
-              <div class="modal-body text-center d-flex justify-content-center">
-                <label class="me-1 my-auto">Nuevo: </label><input class="form-control w-50" type="text" v-model="nuevo_tipo_usuario"></input>
-                <button class="btn btn-success btn-guardar ms-3 px-2 py-0 my-1" @click="tipoUsuariosCRUD('insertar')">Agregar</button>
+              <div class="modal-body">
+                <div style="display: flex; gap: 0.65rem; align-items: center; margin-bottom: 1rem;">
+                  <input class="ui-input" type="text" v-model="nuevo_tipo_usuario" placeholder="Nuevo tipo de usuario...">
+                  <button type="button" class="ui-btn ui-btn-exito" @click="tipoUsuariosCRUD('insertar')">
+                    <i class="bi bi-plus-lg"></i> Agregar
+                  </button>
+                </div>
 
-              </div>
-              <div class="p-2">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Tipo Usuarios</th>
-                      <!--<th scope="col">Actualizar</th>-->
-                      <th scope="col">Eliminar</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(tipo, index) in tipos" :key="index">
-                      <td>{{tipo}}</td>
-                      <!--<td><button class="btn btn-warning btn-boton px-2 py-0">Actualizar</button></td>-->
-                      <td><button class="btn btn-danger btn-boton px-2 py-0" @click="tipoUsuariosCRUD('eliminar',tipo)">Eliminar</button></td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="ui-tabla-scroll" style="max-height: 280px; border: 1px solid #e2e8f0; border-radius: 10px;">
+                  <table class="ui-tabla">
+                    <thead>
+                      <tr>
+                        <th>Tipo Usuarios</th>
+                        <th class="centrado" style="width: 110px;">Eliminar</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(tipo, index) in tipos" :key="index">
+                        <td data-label="Tipo Usuario" class="ui-tabla-destacado">{{ tipo }}</td>
+                        <td data-label="Eliminar" class="centrado">
+                          <button type="button" class="ui-btn-tabla eliminar" @click="tipoUsuariosCRUD('eliminar', tipo)">
+                            <i class="bi bi-trash3-fill"></i> Eliminar
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary py-1" @click="cerrarModal()">Salir</button>
+                <button type="button" class="ui-btn ui-btn-secundario" @click="cerrarModal()">Salir</button>
               </div>
             </div>
           </div>
         </div>
-        <!--FinModalDeDepartamento-->
-      </div><!--FIN BLOQUE USUARIOS-->
+      </div>
+
       <div v-if="ventana=='Departamentos'" class="row"> <!--bloque DEPARTAMENTO-->
 
         <div class="col-12 col-lg-4 flex-colum  align-items-center text-center">
