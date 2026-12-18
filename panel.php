@@ -449,104 +449,220 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </div>
 
-      <div v-if="ventana=='Departamentos'" class="row"> <!--bloque DEPARTAMENTO-->
+      <div v-if="ventana=='Departamentos'" class="ui-vista">
+        <div class="depto-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div class="depto-header-izq">
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-building"></i>
+                  Plantas
+                </h6>
+                <span class="ui-card-subtitulo">{{ plantas.length }}</span>
+              </div>
 
-        <div class="col-12 col-lg-4 flex-colum  align-items-center text-center">
-          <div class="cinta-tablas px-2 rounded-top ">
-            <button class="botones-crear  rounded-pill border-0 my-1 px-2 mb-2" @click="datosModal('Planta','Nueva')">Crear Planta</button>
+              <button
+                type="button"
+                class="ui-btn ui-btn-primario"
+                @click="datosModal('Planta','Nueva')">
+                <i class="bi bi-plus-lg"></i> Nueva Planta
+              </button>
+            </div>
+
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla">
+                <thead>
+                  <tr>
+                    <th class="centrado" style="width: 48px;">#</th>
+                    <th>Planta</th>
+                    <th class="centrado" style="width: 185px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(planta, index) in plantas" :key="planta.id || index">
+                    <th data-label="#" class="ui-tabla-num">{{ index + 1 }}</th>
+                    <td data-label="Planta" class="ui-tabla-destacado">{{ planta.nombre }}</td>
+                    <td data-label="Acciones" class="centrado">
+                      <div class="ui-acciones">
+                        <button
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          @click="datosModal('Planta','Actualizar',planta.id,planta.nombre)">
+                          <i class="bi bi-pencil-fill"></i> Editar
+                        </button>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarDepartamento('Planta',planta.id)">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="!plantas || plantas.length === 0">
+                    <td colspan="3" class="ui-tabla-vacia">
+                      No hay plantas registradas
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div class="scroll w-100 ">
-            <table class="table  table-bordered border-dark ">
-              <thead class=" border-dark">
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Planta</th>
-                  <th scope="col">Actualizar</th>
-                  <th scope="col">Eliminar</th>
-                </tr>
-              </thead>
-              <tbody class=" border-dark text-start">
-                <tr v-for="(planta, index) in plantas">
-                  <th scope="row">{{index+1}}</th>
-                  <td>{{planta.nombre}}</td>
-                  <td><button class="btn btn-warning btn-boton px-2 py-0" @click="datosModal('Planta','Actualizar',planta.id,planta.nombre)">Actualizar</button></td>
-                  <td><button class="btn btn-danger btn-boton px-2 py-0 " @click="eliminarDepartamento('Planta',planta.id)">Eliminar</button></td>
-                </tr>
-              </tbody>
-            </table>
+
+          <div class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <div class="depto-header-izq">
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-diagram-3-fill"></i>
+                  Áreas
+                </h6>
+                <span class="ui-card-subtitulo">{{ areas.length }}</span>
+              </div>
+
+              <button
+                type="button"
+                class="ui-btn ui-btn-primario"
+                @click="datosModal('Área','Nueva')">
+                <i class="bi bi-plus-lg"></i> Nueva Área
+              </button>
+            </div>
+
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla">
+                <thead>
+                  <tr>
+                    <th class="centrado" style="width: 48px;">#</th>
+                    <th>Área</th>
+                    <th class="centrado" style="width: 185px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(area, index) in areas" :key="area.id || index">
+                    <th data-label="#" class="ui-tabla-num">{{ index + 1 }}</th>
+                    <td data-label="Área" class="ui-tabla-destacado">{{ area.nombre }}</td>
+                    <td data-label="Acciones" class="centrado">
+                      <div class="ui-acciones">
+                        <button
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          @click="datosModal('Área','Actualizar',area.id,area.nombre)">
+                          <i class="bi bi-pencil-fill"></i> Editar
+                        </button>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarDepartamento('Area',area.id)">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="!areas || areas.length === 0">
+                    <td colspan="3" class="ui-tabla-vacia">
+                      No hay áreas registradas
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div class="depto-header-izq">
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-layers-fill"></i>
+                  Procesos
+                </h6>
+                <span class="ui-card-subtitulo">{{ subareas.length }}</span>
+              </div>
+              <button
+                type="button"
+                class="ui-btn ui-btn-primario"
+                @click="datosModal('Subárea','Nueva')">
+                <i class="bi bi-plus-lg"></i> Nuevo Proceso
+              </button>
+            </div>
+
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla">
+                <thead>
+                  <tr>
+                    <th class="centrado" style="width: 48px;">#</th>
+                    <th>Subárea</th>
+                    <th class="centrado" style="width: 185px;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(subarea, index) in subareas" :key="subarea.id || index">
+                    <th data-label="#" class="ui-tabla-num">{{ index + 1 }}</th>
+                    <td data-label="Subárea" class="ui-tabla-destacado">{{ subarea.nombre }}</td>
+                    <td data-label="Acciones" class="centrado">
+                      <div class="ui-acciones">
+                        <button
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          @click="datosModal('Subárea','Actualizar',subarea.id,subarea.nombre)">
+                          <i class="bi bi-pencil-fill"></i> Editar
+                        </button>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarDepartamento('Subarea',subarea.id)">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="!subareas || subareas.length === 0">
+                    <td colspan="3" class="ui-tabla-vacia">
+                      No hay procesos registrados.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div class="col-12 col-lg-4 flex-colum  align-items-center text-center">
-          <div class="cinta-tablas  px-2 rounded-top">
-            <button class="botones-crear  rounded-pill border-0 my-1 px-2 mb-2" @click="datosModal('Área','Nueva')">Crear Área</button>
-          </div>
-          <div class="scroll w-100">
-            <table class="table table-bordered border-dark  ">
-              <thead class=" border-dark rounded-top">
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Área</th>
-                  <th scope="col">Actualizar</th>
-                  <th scope="col">Eliminar</th>
-                </tr>
-              </thead>
-              <tbody class=" border-dark text-start">
-                <tr v-for="(area, index) in areas">
-                  <th scope="row">{{index+1}}</th>
-                  <td>{{area.nombre}}</td>
-                  <td><button class="btn btn-warning btn-boton px-2 py-0" @click="datosModal('Área','Actualizar',area.id,area.nombre)">Actualizar</button></td>
-                  <td><button class="btn btn-danger btn-boton px-2 py-0" @click="eliminarDepartamento('Area',area.id)">Eliminar</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="col-12 col-lg-4 flex-colum  align-items-center text-center">
-          <div class="cinta-tablas  px-2 rounded-top">
-            <button class="botones-crear  rounded-pill border-0 my-1 px-2 mb-2" @click="datosModal('Subárea','Nueva')">Crear Proceso</button>
-          </div>
-          <div class="scroll w-100">
-            <table class=" table table-bordered border-dark  ">
-              <thead class="border-dark ">
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Subárea</th>
-                  <th scope="col">Actualizar</th>
-                  <th scope="col">Eliminar</th>
-                </tr>
-              </thead>
-              <tbody class=" border-dark text-start">
-                <tr v-for="(subarea, index) in subareas">
-                  <th scope="row">{{index+1}}</th>
-                  <td>{{subarea.nombre}}</td>
-                  <td><button class="btn btn-warning btn-boton px-2 py-0" @click="datosModal('Subárea','Actualizar',subarea.id,subarea.nombre)">Actualizar</button></td>
-                  <td><button class="btn btn-danger btn-boton px-2 py-0" @click="eliminarDepartamento('Subarea',subarea.id)">Eliminar</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <!--ModalDepartamento-->
+
         <div id="modal" class="modal" tabindex="-1" role="dialog">
-          <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title">{{accion_departamento}} {{departamento}}</h5>
+                <h5 class="modal-title">{{ accion_departamento }} {{ departamento }}</h5>
                 <button type="button" class="btn-close" @click="cerrarModal()" aria-label="Close"></button>
               </div>
-              <div class="modal-body text-center d-flex justify-content-center">
-                <label class="me-1 my-auto">Nombre: </label><input class="form-control w-50" type="text" v-model="nuevo_departamento"></input>
+              <div class="modal-body">
+                <div class="depto-modal-campo">
+                  <label class="ui-label">Nombre</label>
+                  <input
+                    class="ui-input"
+                    type="text"
+                    v-model="nuevo_departamento"
+                    :placeholder="'Escribe el nombre de ' + departamento + '...'">
+                </div>
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary py-1" @click="cerrarModal()">Salir</button>
-                <button v-if="accion_departamento=='Actualizar'" type="button" class="btn btn-warning py-1" @click="actualizarDepartamento()">Actualizar</button>
-                <button v-else type="button" class="btn btn-primary py-1" @click="nuevoDepartamento()">Guardar</button>
+                <button type="button" class="ui-btn ui-btn-secundario" @click="cerrarModal()">Salir</button>
+                <button
+                  v-if="accion_departamento=='Actualizar'"
+                  type="button"
+                  class="ui-btn ui-btn-editar"
+                  @click="actualizarDepartamento()">
+                  <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+                <button
+                  v-else
+                  type="button"
+                  class="ui-btn ui-btn-primario"
+                  @click="nuevoDepartamento()">
+                  <i class="bi bi-floppy-fill"></i> Guardar
+                </button>
               </div>
             </div>
           </div>
         </div>
-        <!--FinModalDeDepartamento-->
-      </div><!--FIN BLOQUE USUARIOS-->
+      </div>
 
 
       <div v-if="ventana=='Crear EAD'" class="row"> <!--bloque CREAR EAD-->
