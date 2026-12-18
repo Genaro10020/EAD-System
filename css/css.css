@@ -5506,3 +5506,29 @@ input[type="number"].preg-input,
 .gs-btn-mini.cancelar {
   background-color: #64748b;
 }
+
+/* DEPARTAMENTOS */
+.depto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.depto-header-izq {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.depto-modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (max-width: 1120px) {
+  .depto-grid {
+    grid-template-columns: 1fr;
+  }
+}
