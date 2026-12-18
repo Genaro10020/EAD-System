@@ -1244,15 +1244,9 @@ const app = {
       }
     },
     toggleMenu() {
-      this.verificarSesion();
-      //this.menuAbierto = !this.menuAbierto;
-      var menu = document.getElementById("menuEAD");
-
-      if (menu.style.display === "block") {
-        menu.style.display = "none";
-      } else {
-        menu.style.display = "block";
-      }
+      const menu = document.getElementById("menuEAD");
+      if (!menu) return;
+      menu.classList.toggle("show");
     },
     generarPeriodos() {
       let periodos = [];
