@@ -183,7 +183,6 @@ const app = {
       llevaR: 0,
       faltaR: 100,
 
-
       nombre_colaborador: "",
       nomina_colaborador: "",
       planta_colaborador: "",
@@ -3473,7 +3472,7 @@ const app = {
           { id: "dmaicC", lleva: this.llevaMC, falta: this.faltaMC },
         ];
       }
-       if (this.metodologia == "GONHER") {
+      if (this.metodologia == "GONHER") {
         fases = [
           { id: "gonherG", lleva: this.llevaG, falta: this.faltaG },
           { id: "gonherO", lleva: this.llevaO, falta: this.faltaO },
@@ -3525,22 +3524,36 @@ const app = {
         });
       });
     },
-   porcetajeTotal() {
-        let porcentaje = 0;
-        switch (this.metodologia) {
-            case "PDCA":
-                porcentaje = (this.llevaP + this.llevaD + this.llevaC + this.llevaA) / 4;
-                break;
-            case "DMAIC":
-                porcentaje = (this.llevaMD + this.llevaMM + this.llevaMA + this.llevaMI + this.llevaMC) / 5;
-                break;
-            case "GONHER":
-                porcentaje = (this.llevaG + this.llevaO + this.llevaN + this.llevaH + this.llevaE + this.llevaR) / 6;
-                break;
-        }
-        porcentaje = porcentaje.toFixed(2);
-        this.seguimiento_completado = porcentaje;
-        return porcentaje > 0 ? porcentaje + "%" : "0%";
+    porcetajeTotal() {
+      let porcentaje = 0;
+      switch (this.metodologia) {
+        case "PDCA":
+          porcentaje =
+            (this.llevaP + this.llevaD + this.llevaC + this.llevaA) / 4;
+          break;
+        case "DMAIC":
+          porcentaje =
+            (this.llevaMD +
+              this.llevaMM +
+              this.llevaMA +
+              this.llevaMI +
+              this.llevaMC) /
+            5;
+          break;
+        case "GONHER":
+          porcentaje =
+            (this.llevaG +
+              this.llevaO +
+              this.llevaN +
+              this.llevaH +
+              this.llevaE +
+              this.llevaR) /
+            6;
+          break;
+      }
+      porcentaje = porcentaje.toFixed(2);
+      this.seguimiento_completado = porcentaje;
+      return porcentaje > 0 ? porcentaje + "%" : "0%";
     },
     tomarDiaActual() {
       var fechaActual = new Date();
@@ -3657,7 +3670,11 @@ const app = {
               return console.log(response.data);
             } else {
               //si en gestion de sesiones se recupera informacion hay datos entonces.
-              if (response.data[6] == "DMAIC" || response.data[6] == "PDCA" || response.data[6] == "GONHER") {
+              if (
+                response.data[6] == "DMAIC" ||
+                response.data[6] == "PDCA" ||
+                response.data[6] == "GONHER"
+              ) {
                 this.existenDatosSesion = true;
               } else {
                 this.existenDatosSesion = false;
@@ -3674,7 +3691,7 @@ const app = {
               } else if (response.data[6] == "PDCA") {
                 this.metodologia = "PDCA"; //AQUI
                 this.consultarAvanceEtapas();
-              }else if (response.data[6] == "GONHER") {
+              } else if (response.data[6] == "GONHER") {
                 this.metodologia = "GONHER"; //AQUI
                 this.consultarAvanceEtapas();
               }
@@ -3845,7 +3862,6 @@ const app = {
             var suma14 = 0;
             var suma15 = 0;
 
-
             for (let i = 0; i < seguimiento.length; i++) {
               if (parseInt(JSON.parse(seguimiento[i].etapa)[0]) === 1) {
                 suma1 += JSON.parse(seguimiento[i].fase).length;
@@ -3889,12 +3905,10 @@ const app = {
               if (parseInt(JSON.parse(seguimiento[i].etapa)[0]) === 14) {
                 suma14 += JSON.parse(seguimiento[i].fase).length;
               }
-                if (parseInt(JSON.parse(seguimiento[i].etapa)[0]) === 15) {
+              if (parseInt(JSON.parse(seguimiento[i].etapa)[0]) === 15) {
                 suma15 += JSON.parse(seguimiento[i].fase).length;
               }
-              
             }
-
 
             var valorMaximo = 100;
 
@@ -3949,8 +3963,7 @@ const app = {
               this.faltaMA = valorMaximo - this.llevaMA;
               this.faltaMI = valorMaximo - this.llevaMI;
               this.faltaMC = valorMaximo - this.llevaMC;
-            }else if (this.metodologia == "GONHER") {
-
+            } else if (this.metodologia == "GONHER") {
               this.sumaFasesG = suma10;
               this.sumaFasesO = suma11;
               this.sumaFasesN = suma12;
@@ -4078,7 +4091,7 @@ const app = {
                 icon: "success",
               });
             }
-            
+
             this.reseteandoDatos();
             this.consultarSeguimientoSession();
           } else {
