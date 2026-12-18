@@ -2027,6 +2027,12 @@ const app = {
       this.myModal.show();
     },
     cerrarModal() {
+      if (
+        document.activeElement &&
+        document.activeElement instanceof HTMLElement
+      ) {
+        document.activeElement.blur();
+      }
       this.verMenu = "Si";
       this.myModal.hide();
       this.datosEvaluadoresCargados = false;
