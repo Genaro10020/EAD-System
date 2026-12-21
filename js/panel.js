@@ -883,22 +883,20 @@ const app = {
     },
     //CAPACITACIONES
     areasCapacitaciones() {
+      if (!Array.isArray(this.capacitaciones)) return [];
       const areas = this.capacitaciones
-        .map((capacitacion) => capacitacion.area)
-        .filter((area) => area != null && String(area).trim() !== "");
-
-      return [...new Set(areas)].sort((a, b) =>
-        String(a).localeCompare(String(b), "es"),
-      );
+        .map((c) => c.area)
+        .filter((area) => area && area.trim() !== "");
+      return [...new Set(areas)].sort();
     },
 
     capacitacionesFiltradas() {
+      if (!Array.isArray(this.capacitaciones)) return [];
       if (this.areaSeleccionada === "Todas") {
         return this.capacitaciones;
       }
-
       return this.capacitaciones.filter(
-        (capacitacion) => capacitacion.area === this.areaSeleccionada,
+        (c) => c.area === this.areaSeleccionada,
       );
     },
   },
@@ -5923,39 +5921,48 @@ const app = {
           },
         })
         .then((response) => {
-          console.log("Capacitaciones", response.data);
+          let datos = [];
+          if (
+            Array.isArray(response.data) &&
+            response.data[0] === true &&
+            Array.isArray(response.data[1])
+          ) {
+            datos = response.data[1];
+          } else if (Array.isArray(response.data)) {
+            datos = response.data;
+          } else {
+            console.warn(
+              "Respuesta inesperada en consultarCapacitacion:",
+              response.data,
+            );
+          }
 
-          if (response.data[0] == true) {
-            this.capacitaciones = response.data[1];
+          this.capacitaciones = datos;
 
-            this.cantidadDocumentos = {};
-            this.cantidadFotos = {};
-
-            for (const capacitacion of this.capacitaciones) {
+          this.capacitaciones.forEach((cap) => {
+            if (cap && cap.id) {
               this.buscarDocumentos(
                 "Por Fecha",
-                capacitacion.fecha,
-                capacitacion.area,
+                cap.fecha,
+                cap.area,
                 "llenadoInicial",
                 null,
-                capacitacion.id,
+                cap.id,
               );
-
               this.buscarDocumentos(
                 "EvidenciaFoto",
-                capacitacion.fecha,
-                capacitacion.area,
+                cap.fecha,
+                cap.area,
                 "llenadoInicial",
                 null,
-                capacitacion.id,
+                cap.id,
               );
             }
-          } else {
-            console.log("Error en la consulta", response.data);
-          }
+          });
         })
         .catch((error) => {
-          console.log("Error en axios:", error);
+          console.error("Error al consultar capacitaciones:", error);
+          this.capacitaciones = [];
         });
     },
 
