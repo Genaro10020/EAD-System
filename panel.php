@@ -664,263 +664,324 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </div>
 
+      <div v-if="ventana=='Crear EAD'" class="ui-vista">
+        <div class="ead-grid">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <h6 class="ui-card-titulo">
+                <i class="bi bi-diagram-3-fill"></i>
+                {{ var_actualizarEAD ? 'Actualizar Equipo EAD' : 'Nuevo Equipo EAD' }}
+              </h6>
+              <span v-if="select_tipo_ead" class="ui-badge ui-badge-rojo">{{ select_tipo_ead }}</span>
+            </div>
 
-      <div v-if="ventana=='Crear EAD'" class="row"> <!--bloque CREAR EAD-->
-        <div class="col-12 col-lg-6  col-xl-5 contenido d-flex justify-content-center align-items-center">
-          <div class="row contenido-form  border border-5 shadow-lg text-center">
-            <div><!--agrupando todos los campos-->
-              <div class="col-12 mt-3"> <!--nombre del equipo-->
-                <div>
-                  <span>Nombre del equipo</span>
-                </div>
-                <div>
-                  <input v-model="nombre_ead" type="text" class="input-nombreEAD w-75 text-center"></input>
-                </div>
+            <div class="ui-card-body">
+              <div class="ui-campo">
+                <label class="ui-label">Nombre del equipo</label>
+                <input
+                  v-model="nombre_ead"
+                  type="text"
+                  class="ui-input"
+                  placeholder="Ej. Maquina del mal">
               </div>
-              <div class="col-12"><!--Planta-->
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text ">Planta</span>
-                  <select v-model="select_planta" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="planta in plantas">
-                      {{planta.nombre}}
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12"><!--Area-->
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Area</span>
-                  <select v-model="select_area" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="area in areas">
-                      {{area.nombre}}
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12"><!--Proceso-->
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Proceso</span>
-                  <select v-model="select_proceso" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="subarea in subareas">
-                      {{subarea.nombre}}
-                    </option>
-                    <option value="No aplica">No aplica</option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12"><!--Lider del Equipo-->
 
-              </div>
-              <div class="col-12"><!---->
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Coordinador</span>
-                  <select v-model="select_coordinador" class="form-control select" aria-label="With textarea">
+              <div class="ead-form-doble">
+                <div class="ui-campo">
+                  <label class="ui-label">Planta</label>
+                  <select v-model="select_planta" class="ui-select">
                     <option disabled default value="">Seleccione...</option>
-                    <option v-for="usuario in filtraCordinador()">
-                      {{usuario.nombre}}
-                    </option>
+                    <option v-for="planta in plantas" :value="planta.nombre">{{ planta.nombre }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Área</label>
+                  <select v-model="select_area" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="area in areas" :value="area.nombre">{{ area.nombre }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Proceso</label>
+                  <select v-model="select_proceso" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="subarea in subareas" :value="subarea.nombre">{{ subarea.nombre }}</option>
                     <option value="No aplica">No aplica</option>
                   </select>
                 </div>
-              </div>
-              <div class="col-12">
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Jefe de Área</span>
-                  <select v-model="select_jefe_area" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="usuario in filtraJefeArea()">
-                      {{usuario.nombre}}
-                    </option>
-                    <option value="No aplica">No aplica</option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Ing. de Proceso</span>
-                  <select v-model="select_ing_proceso" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="usuario in filtraIngenieroProceso()">
-                      {{usuario.nombre}}
-                    </option>
-                    <option value="No aplica">No aplica</option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Ing. de Cálidad</span>
-                  <select v-model="select_ing_calidad" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="usuario in filtraIngenieroCalidad()">
-                      {{usuario.nombre}}
-                    </option>
-                    <option value="No aplica">No aplica</option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Supervisor</span>
-                  <select v-model="select_supervisor" class="form-control select" aria-label="With textarea">
-                    <option disabled default value="">Seleccione...</option>
-                    <option v-for="usuario in filtraSupervisor()">
-                      {{usuario.nombre}}
-                    </option>
-                    <option value="No aplica">No aplica</option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="input-group mt-3">
-                  <span class="text-ezquierdo-form input-group-text">Tipo de Equipo</span>
-                  <select v-model="select_tipo_ead" class="form-control select" aria-label="With textarea">
+
+                <div class="ui-campo">
+                  <label class="ui-label">Tipo de Equipo</label>
+                  <select v-model="select_tipo_ead" class="ui-select">
                     <option disabled default value="">Seleccione...</option>
                     <option value="EAD">EAD</option>
                     <option value="EAD Consultor">EAD Consultor</option>
-                    <!--<option value="Consultor PDCA">EAD Consultor (PDCA)</option>
-                                        <option value="Consultor DMAIC">EAD Consultor (DMAIC)</option>-->
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Coordinador</label>
+                  <select v-model="select_coordinador" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="usuario in filtraCordinador()" :value="usuario.nombre">{{ usuario.nombre }}</option>
+                    <option value="No aplica">No aplica</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Jefe de Área</label>
+                  <select v-model="select_jefe_area" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="usuario in filtraJefeArea()" :value="usuario.nombre">{{ usuario.nombre }}</option>
+                    <option value="No aplica">No aplica</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Ing. de Proceso</label>
+                  <select v-model="select_ing_proceso" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="usuario in filtraIngenieroProceso()" :value="usuario.nombre">{{ usuario.nombre }}</option>
+                    <option value="No aplica">No aplica</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Ing. de Calidad</label>
+                  <select v-model="select_ing_calidad" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="usuario in filtraIngenieroCalidad()" :value="usuario.nombre">{{ usuario.nombre }}</option>
+                    <option value="No aplica">No aplica</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo" style="grid-column: 1 / -1;">
+                  <label class="ui-label">Supervisor</label>
+                  <select v-model="select_supervisor" class="ui-select">
+                    <option disabled default value="">Seleccione...</option>
+                    <option v-for="usuario in filtraSupervisor()" :value="usuario.nombre">{{ usuario.nombre }}</option>
+                    <option value="No aplica">No aplica</option>
                   </select>
                 </div>
               </div>
-              <div v-if="checkIntegrantes.length>0" class="col-12 text-center " style="font-size:10px">
-                <label class="mt-2"> Integrantes:</label>
-                <ul class="text-start">
-                  <li class="listaIntegrantes d-flex d-block" v-for="(integrantes,index) in checkIntegrantes" @mouseover="mostrar(index)" @mouseleave="ocultar(index)" @click="asignarLiderEquipo(index)"> {{index+1}}.- {{integrantes.split("<->")[1]}} <i style="display:none" :id="'estrella'+index" class="estrella bi-star-fill"></i></li>
-                </ul>
-                <label v-if="select_lider_equipo==''" class="alert alert-warning p-2">De los integrantes seleccionados, de click para identificar el Líder</label>
-                <label v-if="select_lider_equipo!=''">Líder el Equipo:</label><b>{{select_lider_equipo.split("<->")[1]}}</b>
-              </div>
-              <div class="col-12 text-center mt-4 mb-2">
-                <button v-if="var_actualizarEAD" class="botones-actualizar rounded-pill border-0 my-1 px-2 mb-2" @click="crearEAD('actualizar')">Actualizar EAD</button>
-                <button v-if="!var_actualizarEAD" class="botones-crear  rounded-pill border-0 my-1 px-2 mb-2" @click="crearEAD('insertar')">Crear EAD</button>
-                <button v-if="var_actualizarEAD" class="botones-cancelar rounded-pill border-0 my-1 px-2 mb-2 ms-2" @click="cancelarActualizar()">Cancelar</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-lg-3 col-xl-2"><!--Colaboradores-->
-          <div class="d-flex justify-content-around mt-2 mb-1">
-            <button class="btn btn-success btn-boton px-2 py-0 me-2" @click="modalAltaColaborador()"><i class="bi bi-person-plus-fill"></i> Dar de alta colaborador</button>
-            <button class="btn btn-danger btn-boton px-2 py-0 ms-2" @click=" modalBajaColaborador()"><i class="bi bi-person-x-fill"></i> Dar de baja colaborador</button>
-          </div>
-          <span class=" badge text-light bg-secondary mb-2 w-100">Selecciona los colaboradores</span>
-          <div class="input-group mb-3">
-            <span class="input-group-text" id="basic-addon1"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" placeholder="Buscar por nombre o nómina" v-model="buscar_colaborador" @keyup="consultarColaboradores()" aria-label="Username" aria-describedby="basic-addon1">
-          </div>
-          <div class="scroll w-100">
-            <div class="form-check" v-for="colaborador in colaboradores" style="font-size:0.7em;">
-              <input class="form-check-input" type="checkbox" :value="colaborador.id+'<->'+colaborador.colaborador" v-model="checkIntegrantes" @change="seleccionadosIntegrantes(), colaboradorDesmarcado($event,colaborador.id)" id="flexCheckDefault">
-              <label class="form-check-label" for="flexCheckDefault">
-                {{colaborador.colaborador}} ({{colaborador.numero_nomina}})
-              </label>
-            </div>
-          </div>
-        </div>
-        <div class=" col-xl-5 scroll6">
-          <div class="row">
-            <div class="col-6 d-flex justify-content-center" v-for="(equipos, index) in consultaEAD" :key="index">
-              <div class="tarjeta my-2">
-                <div class="container text-center">
-                  <label class="letrasCard text-center mb-2">
-                    {{ equipos[0].nombre_ead }}
-                  </label>
-                  <br>
-                  <b class="letrasCard">Planta:</b> {{ equipos[0].planta }}
-                  <b class="letrasCard">Area:</b> {{ equipos[0].area }}<br>
-                  <span class="badge bg-dark" style="font-size: 0.7em">Lider: {{equipos[0].lider_equipo.split('<->')[1]}} <i class="bi-star-fill text-warning"></i></span>
-                  <ul class="text-start">
-                    <li v-for="(integrante, posicion) in integrantesEAD[equipos[0].id]" style="margin-bottom: 2px; font-size: 12px;">
-                      {{ posicion+1 }}.- {{ integrante.colaborador }}
-                    </li>
-                  </ul>
-                </div>
-                <div class="d-flex justify-content-center">
-                  <div>
-                    <button class="btn btn-primary btn-boton px-2 py-0 ms-3" @click="modalAsignarTabla(equipos[0].id)">
-                      <i class="bi bi-table"></i> Asignar Acceso
-                    </button>
-                  </div>
-                  <div>
-                    <button class="btn btn-warning btn-boton px-2 py-0 ms-3" @click="datosParaEditarEAD(equipos[0].id,index)">
-                      <i class="bi bi-pencil"></i> Actualizar
-                    </button>
-                  </div>
-                  <div>
-                    <button class="btn btn-danger btn-boton px-2 py-0 ms-3" @click="eliminarEquipo(equipos[0].id,equipos[0].nombre_ead)">
-                      <i class="bi bi-pencil"></i> Eliminar
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!--Asignar Tabla a colaborador-->
-        <div id="modal_asignar_tabla" class="modal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" role="dialog">
-          <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h6 class="mx-auto">Asignar Tabla</h6>
-                <button type="button" class="badge rounded-pill bg-secondary border border-0" @click="cerrarModal()">X</button>
+              <div v-if="checkIntegrantes.length > 0" class="ead-integrantes-box">
+                <div class="ead-integrantes-header">
+                  <span class="ui-label">Integrantes Seleccionados</span>
+                  <span class="ui-card-subtitulo">{{ checkIntegrantes.length }}</span>
+                </div>
+
+                <ul class="ead-integrantes-lista">
+                  <li
+                    class="ead-integrante-item"
+                    :class="{ 'es-lider': select_lider_equipo === integrantes }"
+                    v-for="(integrantes, index) in checkIntegrantes"
+                    :key="integrantes"
+                    @mouseover="mostrar(index)"
+                    @mouseleave="ocultar(index)"
+                    @click="asignarLiderEquipo(index)">
+                    <span><strong>{{ index + 1 }}.</strong>{{ integrantes.split("<->")[1] }}</span>
+                    <i style="display:none" :id="'estrella'+index" class="estrella bi bi-star-fill"></i>
+                  </li>
+                </ul>
+
+                <div v-if="select_lider_equipo == ''" class="ead-alerta-lider">
+                  <i class="bi bi-hand-index-thumb-fill"></i>
+                  <span>Haz clic sobre un integrante para asignarlo como Líder.</span>
+                </div>
+
+                <div v-else class="ead-lider-badge">
+                  <i class="bi bi-star-fill text-warning"></i>
+                  <span>Líder: <strong>{{ select_lider_equipo.split("<->")[1] }}</strong></span>
+                </div>
               </div>
-              <div class="row modal-body  text-start text-sm-center d-flex justify-content-around">
-                <div class="tarjeta2 my-2" v-if="equipoAsignarTabla.length>0">
-                  <div class="container text-center">
-                    <ul class="text-start">
-                      <li v-for="(integrante, posicion) in equipoAsignarTabla" style="margin-bottom: 50px; font-size: 12px;">
-                        <div class="col-12 d-flex">
-                          <div class="col-6">
-                            {{ posicion+1 }}.- {{ integrante.colaborador }}
-                          </div>
-                          <div class="col-6" v-if="criterioAsignar.length>0">
-                            <select class="form-select me-5" style="font-size:0.9em" v-model="seleccionarAcceso[posicion]" @change="asignarAccesoGrafica(integrante.id,posicion)">
-                              <option value="">Sin Acceso</option>
-                              <option v-for="criterio in criterioAsignar" :value="criterio.id">{{criterio.nombre}}</option>
-                            </select>
-                          </div>
-                          <div class="col-6" v-else>
-                            <span class="badge bg-warning text-dark">Asigne una ponderación al equipo. </span>
-                          </div>
-                        </div>
+
+              <div class="ead-form-acciones">
+                <button
+                  v-if="var_actualizarEAD"
+                  type="button"
+                  class="ui-btn ui-btn-editar"
+                  @click="crearEAD('actualizar')">
+                  <i class="bi bi-arrow-clockwise"></i> Actualizar EAD
+                </button>
+                <button
+                  v-if="!var_actualizarEAD"
+                  type="button"
+                  class="ui-btn ui-btn-exito"
+                  @click="crearEAD('insertar')">
+                  <i class="bi bi-floppy-fill"></i> Crear EAD
+                </button>
+                <button
+                  v-if="var_actualizarEAD"
+                  type="button"
+                  class="ui-btn ui-btn-secundario"
+                  @click="cancelarActualizar()">
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <h6 class="ui-card-titulo">
+                <i class="bi bi-person-lines-fill"></i>
+                Colaboradores
+              </h6>
+              <span class="ui-card-subtitulo">{{ colaboradores.length }}</span>
+            </div>
+
+            <div class="ui-card-body">
+              <div class="ead-colab-acciones">
+                <button type="button" class="ui-btn ui-btn-exito" @click="modalAltaColaborador()">
+                  <i class="bi bi-person-plus-fill"></i> Alta
+                </button>
+                <button type="button" class="ui-btn ead-btn-peligro" @click="modalBajaColaborador()">
+                  <i class="bi bi-person-x-fill"></i> Baja
+                </button>
+              </div>
+
+              <div class="ead-buscador">
+                <i class="bi bi-search"></i>
+                <input
+                  type="text"
+                  class="ui-input"
+                  placeholder="Buscar por nombre o nómina..."
+                  v-model="buscar_colaborador"
+                  @keyup="consultarColaboradores()">
+              </div>
+
+              <div class="ead-colab-lista">
+                <label
+                  v-for="colaborador in colaboradores"
+                  :key="colaborador.id"
+                  class="ead-colab-item">
+                  <input
+                    type="checkbox"
+                    :value="colaborador.id+'<->'+colaborador.colaborador"
+                    v-model="checkIntegrantes"
+                    @change="seleccionadosIntegrantes(), colaboradorDesmarcado($event, colaborador.id)">
+                  <div>
+                    <strong>{{ colaborador.colaborador }}</strong>
+                    <span class="ead-colab-nomina">Nómina: {{ colaborador.numero_nomina }}</span>
+                  </div>
+                </label>
+
+                <div v-if="!colaboradores || colaboradores.length === 0" class="ui-tabla-vacia">
+                  No se encontraron colaboradores
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card ead-col-equipos">
+            <div class="ui-card-header">
+              <h6 class="ui-card-titulo">
+                <i class="bi bi-people-fill"></i>
+                Equipos Registrados
+              </h6>
+              <span class="ui-card-subtitulo">{{ consultaEAD.length }}</span>
+            </div>
+
+            <div class="ui-card-body">
+              <div class="ead-equipos-scroll">
+                <div class="ead-equipos-card" v-for="(equipos, index) in consultaEAD" :key="equipos[0].id || index">
+                  <div class="ead-equipo-header">
+                    <h6 class="ead-equipo-nombre">{{ equipos[0].nombre_ead }}</h6>
+                    <div class="ead-equipo-meta">
+                      <span class="ui-badge ui-badge-neutro">{{ equipos[0].planta }}</span>
+                      <span class="ui-badge ui-badge-rojo">{{ equipos[0].area }}</span>
+                    </div>
+                  </div>
+
+                  <div class="ead-equipo-body">
+                    <div>
+                      <span class="ead-equipo-lider">
+                        <i class="bi bi-start-fill"></i>
+                        Líder: {{ equipos[0].lider_equipo.split('<->')[1] }}
+                      </span>
+                    </div>
+
+                    <ul class="ead-equipo-miembros">
+                      <li v-for="(integrante, posicion) in integrantesEAD[equipos[0].id]" :key="integrante.id || posicion">
+                        <strong>{{ posicion + 1 }}.</strong> {{ integrante.colaborador }}
                       </li>
                     </ul>
                   </div>
+
+                  <div class="ead-equipo-footer">
+                    <button type="button" class="ui-btn-tabla acceso" @click="modalAsignarTabla(equipos[0].id)">
+                      <i class="bi bi-table"></i> Acceso
+                    </button>
+                    <button type="button" class="ui-btn-tabla editar" @click="datosParaEditarEAD(equipos[0].id, index)">
+                      <i class="bi bi-pencil-fill"></i> Editar
+                    </button>
+                    <button type="button" class="ui-btn-tabla eliminar" @click="eliminarEquipo(equipos[0].id, equipos[0].nombre_ead)">
+                      <i class="bi bi-trash3-fill"></i> Eliminar
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary py-1" @click="cerrarModal()">Salir</button>
+
+              <div v-if="!consultaEAD || consultaEAD.length === 0" class="ui-tabla-vacia">
+                No hay equipos EAD registrados todavía
               </div>
             </div>
           </div>
         </div>
-        <!--Fin Modal Alta-->
 
-        <!--Modal Alta-->
-        <div id="modal_alta_colaborador" class="modal" tabindex="-1" role="dialog">
-          <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div id="modal_asignar_tabla" class="modal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" role="dialog">
+          <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
               <div class="modal-header">
-                <h6 class="mx-auto">Alta de Colaborador</h6>
-                <button type="button" class="badge rounded-pill bg-secondary border border-0" @click="cerrarModal()">X</button>
+                <h5 class="modal-title">Asignar Acceso a Gráfica</h5>
+                <button type="button" class="btn-close" @click="cerrarModal()" aria-label="Close"></button>
               </div>
-              <div class="row modal-body  text-start text-sm-center d-flex justify-content-around">
-                <div class="input-group mb-3 w-75">
-                  <span class="input-group-text">Nombre</span>
-                  <input type="text" id="nombre_colaborador" v-model="nombre_colaborador" class="form-control" @keyup="todasMayusculas()" placeholder="Nombre Completo">
+              <div class="modal-body">
+                <ul v-if="equipoAsignarTabla.length > 0" class="ead-modal-lista">
+                  <li v-for="(integrante, posicion) in equipoAsignarTabla" :key="integrante.id" class="ead-modal-fila">
+                    <div>
+                      <strong>{{ posicion + 1 }}.</strong> {{ integrante.colaborador }}
+                    </div>
+                    <div style="min-width: 220px;" v-if="criterioAsignar.length > 0">
+                      <select class="ui-select" v-model="seleccionarAcceso[posicion]" @change="asignarAccesoGrafica(integrante.id, posicion)">
+                        <option value="">Sin Acceso</option>
+                        <option v-for="criterio in criterioAsignar" :key="criterio.id" :value="criterio.id">{{ criterio.nombre }}</option>
+                      </select>
+                    </div>
+                    <div v-else>
+                      <span class="ui-badge ui-badge-rojo">Asigne una ponderación al equipo</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="ui-btn ui-btn-secundario">Salir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal_alta_colaborador" class="modal" tabindex="-1" role="dialog">
+          <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Alta de Colaborador</h5>
+                <button type="button" class="btn-close" @click="cerrarModal()" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="ui-campo">
+                  <label class="ui-label">Nombre Completo</label>
+                  <input type="text" id="nombre_colaborador" v-model="nombre_colaborador" class="ui-input" @keyup="todasMayusculas()" placeholder="Nombre Completo" />
                 </div>
-                <div class="input-group mb-3 w-75">
-                  <span class="input-group-text">Número</span>
-                  <input type="text" v-model="nomina_colaborador" class="form-control" placeholder="Coloque nómina">
+                <div class="ui-campo">
+                  <label class="ui-label">Número de Nómina</label>
+                  <input type="text" v-model="nomina_colaborador" class="ui-input" placeholder="Coloque nómina">
                 </div>
-                <div class="input-group mb-3 w-75">
-                  <span class="input-group-text">Planta</span>
-                  <select class="form-select" v-model="planta_colaborador">
+                <div class="ui-campo">
+                  <label class="ui-label">Planta</label>
+                  <select class="ui-select" v-model="planta_colaborador">
                     <option value="" disabled>Seleccione planta</option>
                     <option value="ENERYA">Enerya</option>
                     <option value="RIASA">Riasa</option>
@@ -928,37 +989,44 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary py-1" @click="cerrarModal()">Salir</button>
-                <button type="button" class="btn btn-primary py-1" @click="guardarNuevoColaborador()">Guardar</button>
+                <button type="button" class="ui-btn ui-btn-secundario" @click="cerrarModal()">Salir</button>
+                <button type="button" class="ui-btn ui-btn-primario" @click="guardarNuevoColaborador()">
+                  <i class="bi bi-floppy-fill"></i> Guardar
+                </button>
               </div>
             </div>
           </div>
         </div>
-        <!--Fin Modal Alta-->
 
-        <!--Modal Baja colaborador-->
         <div id="modal_baja_colaborador" class="modal fade" tabindex="-1">
-          <div class="modal-dialog modal-md">
+          <div class="modal-dialog modal-dialog-centered modal-md">
             <div class="modal-content">
               <div class="modal-header">
-                <h6>Baja de Colaborador</h6>
-                <button type="button" class="badge rounded-pill bg-secondary border border-0" @click="cerrarModal()">X</button>
+                <h5 class="modal-title">Baja de Colaboradores</h5>
+                <button type="button" class="btn-close" @click="cerrarModal()" aria-label="Close"></button>
               </div>
-              <div class="modal-body text-start text-md-center">
-                <p class="fw-bold">¿Seguro que deseas dar de baja al siguiente colaborador? </p>
-                <ul class="list-unstyled text-center text-decoration-underline">
-                  <li class="text-capitalize text-danger" v-for="(integrantes,index) in checkIntegrantes"> {{integrantes.split("<->")[1].toLowerCase()}}
+              <div class="modal-body" style="text-align: center;">
+                <p style="font-weight: 700; color: #1e293b; margin-bottom: 0.75rem;">
+                  ¿Seguro que deseas dar de baja al siguiente colaborador?
+                </p>
+                <ul style="list-style: none; padding: 0; margin: 0 0 0.85rem;">
+                  <li style="color: #dc2626; font-weight: 700; text-transform: capitalize;" v-for="(integrantes, index) in checkIntegrantes" :key="index">
+                    {{ integrantes.split("<->")[1].toLowerCase() }}
+                  </li>
                 </ul>
-                <label style="font-size: 0.7rem;" class="text-center text-muted">Al dar de baja, el colaborador perderá el acceso a la aplicación y se eliminarán sus permisos.</label>
+                <p style="font-size: 0.78rem; color: #64748b; margin: 0;">
+                  Al dar de baja, el colaborador perderá el acceso a la aplicación y se eliminarán sus permisos.
+                </p>
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary py-1 btn-sm" @click="cerrarModal()">Cancelar</button>
-                <button type="button" class="btn btn-danger py-1 btn-sm" @click="bajaColaborador()">Si, dar de baja</button>
+                <button type="button" class="ui-btn ui-btn-secundario" @click="cerrarModal()">Cancelar</button>
+                <button type="button" class="ui-btn ead-btn-peligro" @click="bajaColaborador()">
+                  <i class="bi bi-person-x-fill"></i> Sí, dar de baja
+                </button>
               </div>
             </div>
           </div>
         </div>
-        <!-- FIN Modal Baja colaborador-->
       </div>
 
       <div class="gs-contenedor" v-if="ventana == 'Gestion Sesiones'">
