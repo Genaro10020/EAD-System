@@ -2368,239 +2368,274 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </div>
 
-      <div v-if="ventana=='Capacitaciones'">
-        <!--<div class="col-12 text-center">
-                        <button class="btn btn-success btn-boton px-2 py-0 me-2 " @click="nuevaCapacitaciones()"><i class="bi bi-plus-circle-fill"></i>Nueva Capacitación</button>
-                    </div>-->
-        <?php
-        if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") {
-        ?>
-          <div class="card shadow-sm mb-3">
-            <div class="card-body">
-              <div class="d-flex flex-column flex-lg-row
-                                            justify-content-between align-items-lg-center gap-3">
-                <div>
-                  <p class="text-body-secondary small mb-0">
-                    Selecciona un área para consultar sus capacitaciones.
-                  </p>
-                  <div class="d-flex flex-wrap gap-2">
+      <div v-if="ventana=='Capacitaciones'" class="ui-vista">
+        <div class="cap-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-mortarboard-fill"></i>
+                  Control de Capacitaciones
+                </h6>
+                <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
+                  <span style="font-size: 0.78rem; color: #64748b;">
+                    Selecciona un área para consultar sus registros o crea una nueva capacitación.
+                  </span>
+                <?php } else { ?>
+                  <span style="font-size: 0.78rem; color: #64748b;">
+                    Área asignada: <strong><?php echo $_SESSION['area']; ?></strong>
+                  </span>
+                <?php } ?>
+              </div>
 
-                    <button
-                      type="button"
-                      class="btn btn-sm"
-                      :class="areaSeleccionada === 'Todas'
-                                                ? 'btn-danger'
-                                                : 'btn-outline-danger'"
-                      @click="areaSeleccionada = 'Todas'">
+              <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
+                  <span class="ui-badge ui-badge-neutro">
+                    Área: {{ areaSeleccionada }}
+                  </span>
+                <?php } ?>
+                <span class="ui-badge ui-badge-rojo">
+                  {{ capacitacionesFiltradas.length }} registros
+                </span>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn-exito"
+                  @click="nuevaCapacitaciones()">
+                  <i class="bi bi-plus-circle-fill"></i> Nueva Capacitación
+                </button>
+              </div>
+            </div>
 
-                      <i class="bi bi-grid me-1"></i>
-                      Todas
-                    </button>
+            <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
+              <div class="ui-card-body">
+                <div class="cap-filtros-areas">
+                  <button
+                    type="button"
+                    class="cap-pill-area"
+                    :class="{ 'activo': areaSeleccionada === 'Todas' }"
+                    @click="areaSeleccionada = 'Todas'">
+                    <i class="bi bi-grid-fill"></i>
+                    Todas
+                  </button>
 
-                    <button
-                      v-for="area in areasCapacitaciones"
-                      :key="area"
-                      type="button"
-                      class="btn btn-sm"
-                      :class="areaSeleccionada === area
-                                                ? 'btn-danger'
-                                                : 'btn-outline-danger'"
-                      @click="areaSeleccionada = area">
-
-                      {{ area }}
-                    </button>
-                  </div>
+                  <button
+                    v-for="area in areasCapacitaciones"
+                    :key="area"
+                    type="button"
+                    class="cap-pill-area"
+                    :class="{ 'activo': areaSeleccionada === area }"
+                    @click="areaSeleccionada = area">
+                    {{ area }}
+                  </button>
                 </div>
               </div>
-              <hr>
-              <div class="d-flex justify-content-start align-items-center">
-                <span class="text-body-secondary small">
-                  Área seleccionada:
-                  <strong>{{ areaSeleccionada }}</strong>
-                </span>
-
-                <span class="badge text-bg-primary ms-2">
-                  {{ capacitacionesFiltradas.length }} registros
-                </span>
-              </div>
-            </div>
+            <?php } ?>
           </div>
-        <?php } else { ?>
-          <div class="card shadow-sm my-1">
-            <div class="card-body">
-              <div class="d-flex justify-content-start align-items-center">
-                <span class="text-body-secondary small">
-                  Área:
-                  <strong><?php echo $_SESSION['area']; ?></strong>
-                </span>
 
-                <span class="badge text-bg-primary ms-2">
-                  {{ capacitacionesFiltradas.length }} registros
-                </span>
-              </div>
-            </div>
-          </div>
-        <?php
-        } ?>
-        <div class="row">
-          <div class="col-12">
-            <div class="scroll6 col-12" style="font-size:0.8em">
-              <table class="table table-bordered table-striped table-sm align-middle mt-2">
+          <div class="ui-card ui-card-neutra">
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla">
                 <thead>
-                  <tr class="table-secondary sticky-top">
-                    <th scope="col" class="text-center">
-                      <button
-                        class="btn btn-success btn-boton px-2 py-0 ms-2"
-                        @click="nuevaCapacitaciones()"
-                        style="font-size: 0.9em;">
-                        <i class="bi bi-plus-circle"></i> Nueva Capacitación
-                      </button>
-                    </th>
-
+                  <tr>
+                    <th class="centrado" style="width: 190px;">Acciones</th>
                     <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
-                      <th scope="col" class="text-center">Área</th>
-
+                      <th>Área</th>
                     <?php } ?>
-                    <th scope="col" class="text-center">Fecha de capacitación</th>
-                    <th scope="col" class="text-center">Nuevos ingresos</th>
-                    <th scope="col" class="text-center">Evidencia</th>
-                    <th scope="col" class="text-center">Fotografía</th>
-                    <th scope="col" class="text-center">¿Se impartió? (Sí/No)</th>
-                    <th scope="col" class="text-center">Comentarios</th>
+                    <th class="centrado" style="width: 165px;">Fecha de capacitación</th>
+                    <th>Nuevo ingresos</th>
+                    <th class="centrado" style="width: 165px;">Evidencia</th>
+                    <th class="centrado" style="width: 150px;">Fotografía</th>
+                    <th class="centrado" style="width: 135px;">¿Se impartió?</th>
+                    <th>Comentarios</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-show="nueva_capacitacion == true" class="table-success">
-
-                    <td class="text-center" style="width: 200px;">
-                      <button class="btn btn-danger btn-boton px-2 py-0 ms-2" style="font-size: 0.9em;" @click="cancelarCapacitacion()"> <i class="bi bi-x-lg"></i> Cancelar</button>
-                      <button class="btn btn-success btn-boton px-2 py-0 ms-2" style="font-size: 0.9em;" @click="guardarCapacitacion('Nuevo')"> <i class="bi bi-floppy-fill"></i> Guardar</button>
-                    </td>
-                    <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") {
-                    ?>
-                      <td><?php echo $_SESSION['area']; ?></td>
-                    <?php
-                    }
-                    ?>
-                    <td>
-                      <input v-model="fecha_capacitacion" type="date" class="form-control" @change="buscarDocumentos('Por Fecha',fecha_capacitacion), buscarDocumentos('EvidenciaFoto',fecha_capacitacion)" />
-                    </td>
-                    <td>
-                      <input v-model="nuevos_ingresos" type="text" class="form-control" />
-                    </td>
-                    <td class="text-center">
-                      <button class="btn btn-primary btn-boton px-2 py-0 ms-2" style="font-size: 0.9em;" @click="modalDocumentoCapacitacion(fecha_capacitacion)" :class="cantNewDoc>0 ? 'bg-success': ''"> <i class="bi bi-file-earmark-arrow-up"></i> Documento/s ({{cantNewDoc}})</button>
-                    </td>
-                    <td class="text-center">
-                      <button class="btn btn-primary btn-boton px-2 py-0 ms-2" style="font-size: 0.9em;" @click="modalEvFoto(fecha_capacitacion)" :class="cantNewFoto>0 ? 'bg-success': ''"> <i class="bi bi-file-earmark-arrow-up"></i> Foto/s ({{cantNewFoto}})</button>
-                    </td>
-                    <td>
-                      <input v-model="capacitacion_impartida" type="text" class="form-control" disabled />
-                    </td>
-                    <td>
-                      <input v-model="comentarios_capacitacion" type="text" class="form-control" />
-                    </td>
-                  </tr>
-                  <tr v-for="capacitacion in capacitacionesFiltradas"
-                    :key="capacitacion.id"
-                    :class="editarCapacitacion === capacitacion.id ? 'table-warning' : ''">
-                    <td class="text-center">
-                      <button
-                        v-if="editarCapacitacion !== capacitacion.id"
-                        @click="editCap(capacitacion)"
-                        class="btn btn-warning btn-boton px-2 py-0 ms-2"
-                        style="font-size: 0.9em;">
-                        <i class="bi bi-pencil-fill"></i> Editar
-                      </button>
-
-                      <button
-                        v-if="editarCapacitacion === capacitacion.id"
-                        @click="cancelarEditar()"
-                        class="btn btn-danger btn-boton px-2 py-0 ms-2"
-                        style="font-size: 0.9em;">
-                        <i class="bi bi-x-lg"></i> Cancelar
-                      </button>
-
-                      <button
-                        v-if="editarCapacitacion === capacitacion.id"
-                        @click="guardarCapacitacion('Actualizar', capacitacion.id)"
-                        class="btn btn-success btn-boton px-2 py-0 ms-2"
-                        style="font-size: 0.9em;">
-                        <i class="bi bi-floppy-fill"></i> Guardar
-                      </button>
+                  <tr v-show="nueva_capacitacion == true" class="cap-fila-nueva">
+                    <td data-label="Acciones" class="centrado">
+                      <div class="ui-acciones">
+                        <button
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          style="background-color: #dcfce7; color: #166534; border-color: #86efac;"
+                          @click="guardarCapacitacion('Nuevo')">
+                          <i class="bi bi-floppy-fill"></i> Guardar
+                        </button>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="cancelarCapacitacion()">
+                          <i class="bi bi-x-lg"></i> Cancelar
+                        </button>
+                      </div>
                     </td>
 
                     <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
-                      <td>
-                        <label>{{ capacitacion.area }}</label>
+                      <td data-label="Área" class="ui-tabla-destacado">
+                        <?php echo $_SESSION['area']; ?>
                       </td>
                     <?php } ?>
 
-                    <td class="text-center">
+                    <td data-label="Fecha" class="centrado">
+                      <input
+                        v-model="fecha_capacitacion"
+                        type="date"
+                        class="ui-input cap-input-tabla"
+                        @change="buscarDocumentos('Por Fecha',fecha_capacitacion), buscarDocumentos('EvidenciaFoto',fecha_capacitacion)" />
+                    </td>
+
+                    <td data-label="Nuevos ingresos">
+                      <input
+                        v-model="nuevos_ingresos"
+                        type="text"
+                        class="ui-input cap-input-tabla"
+                        placeholder="Cantidad o nombres..." />
+                    </td>
+
+                    <td data-label="Evidencia" class="centrado">
+                      <button
+                        type="button"
+                        class="cap-btn-archivo"
+                        :class="{ 'con-archivos': cantNewDoc > 0 }"
+                        @click="modalDocumentoCapacitacion(fecha_capacitacion)">
+                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                        Documento/s ({{ cantNewDoc }})
+                      </button>
+                    </td>
+
+                    <td data-label="Fotografía" class="centrado">
+                      <button
+                        type="button"
+                        class="cap-btn-archivo"
+                        :class="{ 'con-archivos': cantNewFoto > 0 }"
+                        @click="modalEvFoto(fecha_capacitacion)">
+                        <i class="bi bi-camera-fill"></i>
+                        Foto/s ({{ cantNewFoto }})
+                      </button>
+                    </td>
+
+                    <td data-label="¿Se impartió?" class="centrado">
+                      <input
+                        v-model="capacitacion_impartida"
+                        type="text"
+                        class="ui-input cap-input-tabla"
+                        style="text-align: center;"
+                        disabled />
+                    </td>
+
+                    <td data-label="Comentarios">
+                      <input
+                        v-model="comentarios_capacitacion"
+                        type="text"
+                        class="ui-input cap-input-tabla"
+                        placeholder="Observaciones..." />
+                    </td>
+                  </tr>
+
+                  <tr
+                    v-for="capacitacion in capacitacionesFiltradas"
+                    :key="capacitacion.id"
+                    :class="{ 'cap-fila-editando': editarCapacitacion === capacitacion.id }">
+                    <td data-label="Acciones" class="centrado">
+                      <div class="ui-acciones">
+                        <button
+                          v-if="editarCapacitacion !== capacitacion.id"
+                          type="button"
+                          class="ui-btn-tabla editar"
+                          @click="editCap(capacitacion)">
+                          <i class="bi bi-pencil-fill"></i> Editar
+                        </button>
+
+                        <template v-if="editarCapacitacion === capacitacion.id">
+                          <button
+                            type="button"
+                            class="ui-btn-tabla editar"
+                            style="background-color: #dcfce7; color: #166534; border-color: #86efac;"
+                            @click="guardarCapacitacion('Actualizar', capacitacion.id)">
+                            <i class="bi bi-floppy-fill"></i> Guardar
+                          </button>
+                          <button
+                            type="button"
+                            class="ui-btn-tabla eliminar"
+                            @click="cancelarEditar()">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                          </button>
+                        </template>
+                      </div>
+                    </td>
+
+                    <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
+                      <td data-label="Área">
+                        <span class="ui-badge ui-badge-neutro">{{ capacitacion.area }}</span>
+                      </td>
+                    <?php } ?>
+
+                    <td data-label="Fecha de capacitacion" class="centrado">
                       <input
                         v-if="editarCapacitacion === capacitacion.id"
                         :id="'capacitacionFecha' + capacitacion.id"
                         :value="capacitacion.fecha"
                         type="date"
-                        class="form-control w-50 mx-auto">
-
-                      <label v-else>{{ capacitacion.fecha }}</label>
+                        class="ui-input cap-input-tabla">
+                      <span v-else class="ui-tabla-destacado">{{ capacitacion.fecha }}</span>
                     </td>
 
-                    <td class="text-start">
+                    <td data-label="Nuevos ingresos">
                       <input
                         v-if="editarCapacitacion === capacitacion.id"
                         :id="'capacitacionIngreso' + capacitacion.id"
                         :value="capacitacion.ingresos"
                         type="text"
-                        class="form-control w-50 mx-auto">
-
-                      <label v-else>{{ capacitacion.ingresos }}</label>
+                        class="ui-input cap-input-tabla">
+                      <span v-else class="ui-tabla-destacado">{{ capacitacion.ingresos }}</span>
                     </td>
 
-                    <td class="text-center">
+                    <td data-label="Evidencia" class="centrado">
                       <button
-                        class="btn btn-primary btn-boton px-2 py-0 ms-2"
-                        :class="cantidadDocumentos[capacitacion.id] > 0 ? 'bg-success' : ''"
-                        style="font-size: 0.9em;"
+                        type="button"
+                        class="cap-btn-archivo"
+                        :class="{ 'con-archivos': cantidadDocumentos[capacitacion.id] > 0 }"
                         @click="modalDocumentoCapacitacion(capacitacion.fecha, capacitacion.id, capacitacion.area)">
-                        <i class="bi bi-file-earmark-arrow-up"></i>
+                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
                         Documento/s ({{ cantidadDocumentos[capacitacion.id] ?? 0 }})
                       </button>
                     </td>
 
-                    <td class="text-center">
+                    <td data-label="Fotografía" class="centrado">
                       <button
-                        class="btn btn-primary btn-boton px-2 py-0 ms-2"
-                        title="Foto evidencia de capacitacion."
-                        :class="cantidadFotos[capacitacion.id] > 0 ? 'bg-success' : ''"
-                        style="font-size: 0.9em;"
+                        type="button"
+                        class="cap-btn-archivo"
+                        title="Foto evidencia de capacitación."
+                        :class="{ 'con-archivos': cantidadFotos[capacitacion.id] > 0 }"
                         @click="modalEvFoto(capacitacion.fecha, capacitacion.id, capacitacion.area)">
-                        <i class="bi bi-upload"></i>
+                        <i class="bi bi-camera-fill"></i>
                         Foto/s ({{ cantidadFotos[capacitacion.id] ?? 0 }})
                       </button>
                     </td>
 
-                    <td class="text-center">
-                      <label
+                    <td data-label="¿Se impartío?" class="centrado">
+                      <span
                         v-if="cantidadDocumentos[capacitacion.id] > 0 || cantidadFotos[capacitacion.id] > 0"
-                        class="text-success">
+                        class="ui-badge ui-badge-verde">
                         Sí
-                      </label>
-
-                      <label v-else class="text-danger">
+                      </span>
+                      <span v-else class="ui-badge ui-badge-rojo">
                         No
-                      </label>
+                      </span>
                     </td>
 
-                    <td>
+                    <td data-label="Comentarios" class="cap-comentario-texto">
                       <input
                         v-if="editarCapacitacion === capacitacion.id"
                         :id="'capacitacionComentario' + capacitacion.id"
                         :value="capacitacion.comentario"
-                        type="text"
-                        class="form-control">
-                      <label v-else>{{ capacitacion.comentario }}</label>
+                        class="ui-input cap-input-tabla"
+                        type="text">
+                    </td>
+                  </tr>
+
+                  <tr v-if="!nueva_capacitacion && (!capacitacionesFiltradas || capacitacionesFiltradas.length === 0)">
+                    <td colspan="8" class="ui-tabla-vacia">
+                      No hay capacitaciones registradas para el filtro seleccionado
                     </td>
                   </tr>
                 </tbody>
@@ -2608,150 +2643,192 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
             </div>
           </div>
         </div>
-        <!-- MODAL PARA SUBIR FOTOGRAFIA -->
+
         <div class="modal fade" id="modalEvFoto" tabindex="-1" aria-labelledby="modalEvFoto" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-              <!-- CABECERA -->
-              <div class="modal-header">
-                <h5 class="modal-title" id="miModalLabel">Subir evidencia Fotográfica</h5>
+          <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content modal-documentos">
+              <div class="modal-header modal-documentos-header">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="modal-icon">
+                      <i class="bi bi-camera-fill"></i>
+                    </span>
+                    <span class="text-uppercase small fw-semibold opacity-75">
+                      Evidencia de capacitación
+                    </span>
+                  </div>
+                  <h5 class="modal-title fw-bold mb-0" id="miModalLabel">
+                    Evidencia Fotográfica
+                  </h5>
+                </div>
                 <button
                   type="button"
-                  class="btn-close"
+                  class="btn-close btn-close-white"
                   data-bs-dismiss="modal"
                   aria-label="Cerrar"></button>
               </div>
 
-              <!-- CUERPO -->
-              <div class="modal-body">
-                <form @submit.prevent="uploadFile('EvidenciaFoto')" class="d-flex flex-column align-items-center" enctype="multipart/form-data">
-                  <input type="file" id="fileInput" accept=".png, .jpg, .jpeg" ref="ref_imagen_EvidenciaFoto" />
-                  <br><br>
-                  <button id="uploadBtn" class="btn btn-primary btn-sm" style="border-radius: 10px" type="submit">Subir Imagen</button>
+              <div class="modal-body modal-documentos-body">
+                <form @submit.prevent="uploadFile('EvidenciaFoto')" enctype="multipart/form-data">
+                  <div class="cap-modal-upload-box">
+                    <input
+                      type="file"
+                      id="fileInput"
+                      class="form-control"
+                      style="max-width: 420px;"
+                      accept=".png, .jpg, .jpeg"
+                      ref="ref_imagen_EvidenciaFoto" />
+                    <button id="uploadBtn" class="ui-btn ui-btn-primario" type="submit">
+                      <i class="bi bi-cloud-arrow-up-fill"></i> Subir Imagen
+                    </button>
+                  </div>
 
-                  <div v-if="foto_capacitacion.length>0">
-
-                    <div class="col-12" v-for="(archivos,index) in foto_capacitacion">
-                      <div class="row">
-                        <span class="badge bg-secondary">Documento {{index+1}}</span><br>
-                        <div class="mt-1 d-flex justify-content-center">
-                          <button type="button" class="btn btn-danger" style="font-size:14px;" @click="eliminarDocumento(archivos, 'EvidenciaFoto')">Eliminar</button>
-                        </div>
+                  <div v-if="foto_capacitacion.length > 0" class="cap-modal-archivos-grid">
+                    <div class="cap-archivo-item" v-for="(archivos, index) in foto_capacitacion" :key="index">
+                      <div class="cap-archivo-header">
+                        <span class="ui-badge ui-badge-neutro">Fotografía {{ index + 1 }}</span>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarDocumento(archivos, 'EvidenciaFoto')">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
                       </div>
-                      <!--Mostar los JPG y PNG-->
-                      <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='png' || archivos.slice(archivos.lastIndexOf('.') + 1)=='jpg' || archivos.slice(archivos.lastIndexOf('.') + 1)=='jpeg'" class="col-12 text-center">
-                        {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br>
-                        <img :src="foto_capacitacion[index]" style="width:50%" class="mb-5"></img>
+
+                      <div
+                        v-if="['png', 'jpg', 'jpeg'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())"
+                        class="cap-archivo-body">
+                        <small class="d-block text-secondary mb-2">
+                          {{ nombre_de_descarga = archivos.slice(archivos.lastIndexOf('/') + 1) }}
+                        </small>
+                        <img :src="foto_capacitacion[index]" class="preview-imagen" />
                       </div>
                     </div>
+                  </div>
+
+                  <div v-else class="estado-vacio">
+                    <i class="bi bi-images"></i>
+                    <h6>Sin fotografías registradas</h6>
+                    <small>Las imágenes que subas aparecerán aquí.</small>
                   </div>
                 </form>
               </div>
 
-              <!-- PIE -->
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              <div class="modal-footer modal-documentos-footer">
+                <button type="button" class="ui-btn ui-btn-secundario" data-bs-dismiss="modal">
                   Cerrar
                 </button>
               </div>
-
             </div>
           </div>
         </div>
 
-        <!-- FIN MODAL PARA SUBIR FOTOGRAFIA -->
-
-        <!--//////////////////////////////////////////AGREGAR AQUI MODAL DOCUMENTO////////////////////////////////////////////////////////////////////////-->
-
-
         <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h6 class="modal-title" id="exampleModalLabel">Documento/s {{fecha_ruta}}<!--<b>{{select_session_equipo.split('<->')[1]}}</b>--></h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body">
-                <div class="text-center">
-
-                  <form @submit.prevent="uploadFile('Capacitacion')">
-                    Subir Documento
-                    <div class="col-12">
-                      <div class="custom-file mt-2 mb-3">
-                        <input type="file" id="input_file_capacitacion" @change="varificandoSelecionCapacitacion()" ref="ref_imagen_capacitacion" accept=".pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx" multiple class="btn btn-secondary  ms-2 p-0" required />
-                      </div>
-                    </div>
-                    <div class="col-12" v-if="existeImagenSeleccionadaCapacitacion && login!=true">
-                      <button type="submit" name="upload" class="btn btn-primary">Subir Archivos </button>
-                    </div>
-                    <div v-if="login==true" class="d-flex justify-content-center">
-                      <div>
-                        <img class="mx-auto" style="width:50px;" src="img/loading.gif" /><label>Subiendo...</label>
-                      </div>
-                    </div>
-
-                    <!-- Mostrando los archivos cargados -->
-                    <div v-if="documento_capacitacion.length>0">
-                      <hr>
-                      <div class="col-12" v-for="(archivos,index) in documento_capacitacion">
-                        <div class="row">
-                          <span class="badge bg-secondary">Documento {{index+1}}</span><br>
-                          <div class="mt-1">
-                            <button type="button" class="btn btn-danger" @click="eliminarDocumento(archivos, 'Capacitacion')" style="font-size:14px;">Eliminar</button>
-                          </div>
-                        </div>
-                        <!--Mostar los JPG y PNG-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='png' || archivos.slice(archivos.lastIndexOf('.') + 1)=='jpg'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br>
-                          <img :src="documento_capacitacion[index]" style="width:50%" class="mb-5"></img>
-                        </div>
-                        <!--Mostrar PDF-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='pdf'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br>
-                          <iframe :src="documento_capacitacion[index]" style="width:100%;height:500px;" class="mb-5"></iframe>
-                        </div>
-                        <!--Mostrar Word-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='doc' || archivos.slice(archivos.lastIndexOf('.') + 1)=='docx'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br><!--obtengo el nombre del documento con extension-->
-                          <a :href="archivos" :download="nombre_de_descarga">
-                            <img src="img/word.png" style="width:200px" class="mb-5"></img>
-                          </a>
-                        </div>
-                        <!--Mostrar Excel-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='xls' || archivos.slice(archivos.lastIndexOf('.') + 1)=='xlsx'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br><!--obtengo el nombre del documento con extension-->
-                          <a :href="archivos" :download="nombre_de_descarga">
-                            <img src="img/excel.png" style="width:200px" class="mb-5"></img>
-                          </a>
-                        </div>
-                        <!--Mostrar Power Point -->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase()=='ppt' || archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase()=='pptx'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br> <!--obtengo el nombre del documento con extension-->
-                          <a :href="archivos" :download="nombre_de_descarga">
-                            <img src="img/powerpoint.png" style="width:200px" class="mb-5"></img>
-                          </a>
-                        </div>
-                        <!--Mostrar .RAR-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='rar'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br> <!--obtengo el nombre del documento con extension-->
-                          <a :href="archivos" :download="nombre_de_descarga">
-                            <img src="img/rar.png" style="width:200px" class="mb-5"></img>
-                          </a>
-                        </div>
-                        <!--Mostrar .RAR-->
-                        <div v-if="archivos.slice(archivos.lastIndexOf('.') + 1)=='zip'" class="col-12 text-center">
-                          {{nombre_de_descarga=archivos.slice(archivos.lastIndexOf('/')+1)}}<br> <!--obtengo el nombre del documento con extension-->
-                          <a :href="archivos" :download="nombre_de_descarga">
-                            <img src="img/zip.png" style="width:200px" class="mb-5"></img>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </form>
+          <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content modal-documentos">
+              <div class="modal-header modal-documentos-header">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="modal-icon">
+                      <i class="bi bi-folder2-open"></i>
+                    </span>
+                    <span class="text-uppercase small fw-semibold opacity-75">
+                      Evidencia documental
+                    </span>
+                  </div>
+                  <h5 class="modal-title fw-bold mb-0" id="exampleModalLabel">
+                    Documento/s {{ fecha_ruta }}
+                  </h5>
                 </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+              <div class="modal-body modal-documentos-body">
+                <form @submit.prevent="uploadFile('Capacitacion')">
+                  <div class="cap-modal-upload-box">
+                    <input
+                      type="file"
+                      id="input_file_capacitacion"
+                      @change="varificandoSelecionCapacitacion()"
+                      ref="ref_imagen_capacitacion"
+                      accept=".pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx"
+                      multiple
+                      class="form-control"
+                      style="max-width: 460px;"
+                      required />
+
+                    <button
+                      v-if="existeImagenSeleccionadaCapacitacion && login != true"
+                      type="submit"
+                      name="upload"
+                      class="ui-btn ui-btn-primario">
+                      <i class="bi bi-cloud-arrow-up-fill"></i> Subir Archivos
+                    </button>
+
+                    <div v-if="login == true" class="estado-subida">
+                      <img src="img/loading.gif" width="32" />
+                      <span class="fw-semibold">Subiendo archivos...</span>
+                    </div>
+                  </div>
+
+                  <div v-if="documento_capacitacion.length > 0" class="cap-modal-archivos-grid">
+                    <div class="cap-archivo-item" v-for="(archivos, index) in documento_capacitacion" :key="index">
+                      <div class="cap-archivo-header">
+                        <span class="ui-badge ui-badge-neutro">Documento {{ index + 1 }}</span>
+                        <button
+                          type="button"
+                          class="ui-btn-tabla eliminar"
+                          @click="eliminarDocumento(archivos, 'Capacitacion')">
+                          <i class="bi bi-trash3-fill"></i> Eliminar
+                        </button>
+                      </div>
+
+                      <div class="cap-archivo-body">
+                        <small class="d-block text-secondary mb-2">
+                          {{ nombre_de_descarga = archivos.slice(archivos.lastIndexOf('/') + 1) }}
+                        </small>
+
+                        <div v-if="['png', 'jpg', 'jpeg'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())">
+                          <img :src="documento_capacitacion[index]" class="preview-imagen" />
+                        </div>
+
+                        <div v-else-if="archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase() == 'pdf'">
+                          <iframe :src="documento_capacitacion[index]" class="preview-pdf"></iframe>
+                        </div>
+
+                        <div v-else-if="['doc', 'docx'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())" class="preview-archivo">
+                          <i class="bi bi-file-earmark-word text-primary"></i>
+                          <a :href="archivos" :download="nombre_de_descarga">Descargar documento Word</a>
+                        </div>
+
+                        <div v-else-if="['xls', 'xlsx'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())" class="preview-archivo">
+                          <i class="bi bi-file-earmark-excel text-success"></i>
+                          <a :href="archivos" :download="nombre_de_descarga">Descargar archivo Excel</a>
+                        </div>
+
+                        <div v-else-if="['ppt', 'pptx'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())" class="preview-archivo">
+                          <i class="bi bi-file-earmark-ppt text-danger"></i>
+                          <a :href="archivos" :download="nombre_de_descarga">Descargar presentación</a>
+                        </div>
+
+                        <div v-else-if="['rar', 'zip'].includes(archivos.slice(archivos.lastIndexOf('.') + 1).toLowerCase())" class="preview-archivo">
+                          <i class="bi bi-file-earmark-zip text-warning"></i>
+                          <a :href="archivos" :download="nombre_de_descarga">Descargar archivo comprimido</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div v-else class="estado-vacio">
+                    <i class="bi bi-folder2-open"></i>
+                    <h6>No hay documentos registrados</h6>
+                    <small>Los archivos que agregues aparecerán aquí.</small>
+                  </div>
+                </form>
+              </div>
+
+              <div class="modal-footer modal-documentos-footer">
+                <button type="button" class="ui-btn ui-btn-secundario" data-bs-dismiss="modal">Cerrar</button>
               </div>
             </div>
           </div>
