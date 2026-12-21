@@ -2442,24 +2442,29 @@ const app = {
         });
     },
     mostrar(index) {
-      if (this.select_lider_equipo == "") {
-        document.getElementById("estrella" + index).style = "display:block;";
+      const estrella = document.getElementById("estrella" + index);
+      if (estrella) {
+        estrella.style.display = "inline-block";
       }
     },
     ocultar(index) {
-      if (this.select_lider_equipo == "") {
-        document.getElementById("estrella" + index).style = "display:none";
+      const estrella = document.getElementById("estrella" + index);
+      if (
+        estrella &&
+        this.select_lider_equipo !== this.checkIntegrantes[index]
+      ) {
+        estrella.style.display = "none";
       }
     },
     asignarLiderEquipo(index) {
-      var estrellas = document.querySelectorAll("[id^=estrella]");
-      for (var i = 0; i < estrellas.length; i++) {
-        estrellas[i].style.display = "none";
-      }
-
-      document.getElementById("estrella" + index).style =
-        "display:block;color:#e28a18";
       this.select_lider_equipo = this.checkIntegrantes[index];
+
+      this.checkIntegrantes.forEach((_, i) => {
+        const estrella = document.getElementById("estrella" + i);
+        if (estrella) {
+          estrella.style.display = i === index ? "inline-block" : "none";
+        }
+      });
     },
     asignarAccesoGrafica(id_integrante, index) {
       let id_criterio = this.seleccionarAcceso[index];
