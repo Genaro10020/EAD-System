@@ -3137,214 +3137,508 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </div>
 
-      <div v-if="ventana == 'Ponderación'">
-        <div class="row d-flex barra-gris justify-content-center align-items-center" style="font-size: 0.9em; height:80px;">
-          <h6 class="text-center pasos mt-2"> Ponderaciones</label></h6>
-        </div>
-        <div class="col-12 text-center">
-          <button class="btn btn-success btn-boton px-2 py-0 me-2 " @click="refrescarNuevaPonderaciones()"><i class="bi bi-plus-circle-fill"></i>Nueva Ponderación</button>
+      <div v-if="ventana == 'Ponderación'" class="ui-vista">
+        <div class="pond-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-sliders"></i>
+                  Ponderaciones
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Administra los rangos de evaluación por criterio y asígnalos a los equipos EAD.
+                </span>
+              </div>
 
-        </div>
-        <div v-if="nueva_ponderacion==true" class="row"><!--scroll Nueva Ponderacion-->
-          <div class="col-12 p-1 mt-2 scroll-w shadow" style="background-color: #f0f8e5;">
-            <div class="text-center mb-3 mt-2" style="min-width: 1500px;">
-              <input type="text" class="border border-1 rounded-1 p-1 text-center" v-model="nombre_ponderacion" style="width:300px" />
-            </div>
-            <table class="table table-striped mx-auto w-75 mt-2" style="font-size:0.8em; min-width: 1500px;">
-              <thead>
-                <tr class="table-active text-center">
-                  <th style="min-width:200px;">
-                    <button class="ms-1 btn px-1 py-0" style="background: #35832D;color:white;" title="Agregar nuevo criterio" @click="modalNuevoCriterio()"><i class="bi bi-plus"></i></button>
-                    <button class="ms-1 btn px-1 py-0" style="background: #35832D;color:white;" @click="consultarCriterio()" title="Mostrar todos los criterios">
-                      <i class="bi bi-arrow-clockwise"></i>
-                    </button> Criterios
-                  </th>
-                  <th>Meta Retadora</th>
-                  <th>Entitlement</th>
-                  <th>Meta Calculada</th>
-                  <th>Línea Base</th>
-                  <th>Reprobatoria</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="middle-center" v-for="(elemento,index) in filasSC">
-                  <td class="border">
-                    <button class="ms-1 btn px-1 py-0" style="background: rgb(176, 70, 47);" @click="quitarCriterioNuevaPonderacion(index)" title="Quitar este criterio de mi nueva ponderación"><i class="bi bi-trash3-fill text-light"></i></button> {{elemento.nombre}}
-                  </td>
-                  <td class="border text-center" style="background: #35832D;">
-                    <div class="input-group">
-                      <span class="input-group-text" style="font-size:0.8em">De:</span>
-                      <input :id="'DeFila'+index+'Columna0'" type="text" class="form-control p-1 w-15 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Hasta:</span>
-                      <input :id="'HastaFila'+index+'Columna0'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Pts:</span>
-                      <input :id="'PuntosFila'+index+'Columna0'" type="text" class="form-control p-1 fw-semibold text-primary">
-                    </div>
-                  </td>
-                  <td class="border text-center" style="background: #5EC271;">
-                    <div class="input-group">
-                      <span class="input-group-text" style="font-size:0.8em">De:</span>
-                      <input :id="'DeFila'+index+'Columna1'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Hasta:</span>
-                      <input :id="'HastaFila'+index+'Columna1'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Pts:</span>
-                      <input :id="'PuntosFila'+index+'Columna1'" type="text" class="form-control p-1 fw-semibold text-primary">
-                    </div>
-                  </td>
-                  <td class="border text-center " style="background: #66FF33;">
-                    <div class="input-group">
-                      <span class="input-group-text" style="font-size:0.8em">De:</span>
-                      <input :id="'DeFila'+index+'Columna2'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Hasta:</span>
-                      <input :id="'HastaFila'+index+'Columna2'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Pts:</span>
-                      <input :id="'PuntosFila'+index+'Columna2'" type="text" class="form-control p-1 fw-semibold text-primary">
-                    </div>
-                  </td>
-                  <td class="border text-center bg-warning">
-                    <div class="input-group">
-                      <span class="input-group-text" style="font-size:0.8em">De:</span>
-                      <input :id="'DeFila'+index+'Columna3'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Hasta:</span>
-                      <input :id="'HastaFila'+index+'Columna3'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Pts:</span>
-                      <input :id="'PuntosFila'+index+'Columna3'" type="text" class="form-control p-1 fw-semibold text-primary">
-                    </div>
-                  </td>
-                  <td class="border text-center bg-danger">
-                    <div class="input-group">
-                      <span class="input-group-text" style="font-size:0.8em">De:</span>
-                      <input :id="'DeFila'+index+'Columna4'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Hasta:</span>
-                      <input :id="'HastaFila'+index+'Columna4'" type="text" class="form-control p-1 fw-semibold">
-                      <span class="input-group-text" style="font-size:0.8em">Pts:</span>
-                      <input :id="'PuntosFila'+index+'Columna4'" type="text" class="form-control p-1 fw-semibold text-primary">
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="text-center mx-auto mb-3" style="min-width: 1500px;">
-              <button class="botones-crear rounded-pill mt-2 border-0 me-2" @click="guardarPonderacion()">Guardar</button>
-              <button class="botones-cancelar rounded-pill mt-2 border-0 ms-2" @click="cancelarPonderacion()">Cancelar</button>
+              <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                <span class="ui-badge ui-badge-neutro">
+                  {{ tablasPonderaciones.length }} registradas
+                </span>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn-exito"
+                  @click="refrescarNuevaPonderaciones()">
+                  <i class="bi bi-plus-circle-fill"></i> Nueva Ponderación
+                </button>
+              </div>
             </div>
           </div>
-        </div> <!--Fin scroll Fin Nueva Ponderacion-->
 
-        <div v-if="ponderaciones.length>0" class="row scroll"><!--scroll Consulta Ponderaciones-->
+          <div v-if="nueva_ponderacion == true" class="pond-nueva-card">
+            <div class="pond-nueva-header">
+              <div class="pond-nombre-box">
+                <label class="ui-label" style="white-space: nowrap; margin: 0;">Nombre:</label>
+                <input
+                  type="text"
+                  class="ui-input"
+                  v-model="nombre_ponderacion"
+                  placeholder="Ej. PLACAS PERIODO SEP 26 - FEB 27" />
+              </div>
 
-          <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
-          <div :class="nueva_ponderacion ? 'opacity-25' : 'opacity-100'" class="col-12 p-1 mt-2" v-for="(tablaPonderacion,indexTablaPonderacion) in tablasPonderaciones">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button
+                  type="button"
+                  class="ui-btn ui-btn-secundario"
+                  @click="modalNuevoCriterio()"
+                  title="Agregar nuevo criterio al catálogo">
+                  <i class="bi bi-plus-lg"></i> Nuevo Criterio
+                </button>
+                <button
+                  type="button"
+                  class="ui-btn ui-btn-secundario"
+                  @click="consultarCriterio()"
+                  title="Restaurar todos los criterios">
+                  <i class="bi bi-arrow-clockwise"></i> Restaurar Criterios
+                </button>
+              </div>
+            </div>
 
-            <div class="mx-auto p-2" style="font-size:0.8em; width: 80%; min-width: 1500px;">
-              <div class="card border-dark shadow">
-                <div class="card-header" style="background-color: #7fb3d5">
-                  <div class="d-flex flex-row align-items-center"><!--AQUI-->
-                    <div class="col-1 w-auto p-2"><button v-if="inputNewName==tablaPonderacion.id_ponderacion" class="me-1 mt-1 btn btn-secondary px-1 py-0" @click="inputNuevoNombre(tablaPonderacion.id_ponderacion)"><i class="bi bi-x-square"></i></button></div>
-                    <div class="col-2 w-auto p-2"><input :id="'inputNombre'+indexTablaPonderacion" v-if="inputNewName==tablaPonderacion.id_ponderacion" class="form-control" type="text" :value="tablaPonderacion.ponderacion" @keyup.enter="actualizarNombrePonderacion(indexTablaPonderacion,tablaPonderacion.id_ponderacion)" /></div>
-                    <div class="col-2 p-2">
-                      <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
-                        <span class="badge bg-primary  text-bold"> ({{tablaPonderacion.nombreArea}}) </span><br>
-                      <?php } ?>
-                      <span v-if="inputNewName!==tablaPonderacion.id_ponderacion" class="badge bg-light text-dark ms-2" @click="inputNuevoNombre(tablaPonderacion.id_ponderacion)">{{tablaPonderacion.ponderacion}} </span>
-                    </div>
-                    <div class="col-3 w-auto p-2">
-                      <button class="bg-secondary border border-dark-subtle rounded rounded-sm text-white me-2" v-if="mostrar_ponderacion_id!=tablaPonderacion.id_ponderacion" type="button" @click="MostrarOcultarPonderacion('Mostrar',tablaPonderacion.id_ponderacion)">Mostrar</button>
-                      <button class="bg-secondary border border-dark-subtle rounded rounded-sm text-white me-2" v-if="mostrar_ponderacion_id==tablaPonderacion.id_ponderacion" type="button" @click="MostrarOcultarPonderacion('Ocultar',tablaPonderacion.id_ponderacion)">Ocultar</button>
-                      <button class="btn btn-primary btn-sm py-0 px-2 text-white border-0" type="button" @click="copiarPonderacion(tablaPonderacion.id_ponderacion, tablaPonderacion.ponderacion)" title="Copiar y cargar en Nueva Ponderación">
-                        <i class="bi bi-copy"></i> Copiar
-                      </button>
-                    </div>
-                    <div v-if="tablaPonderacion.area == 0">
-                      <select v-model="selector_area" @change="insertarArea(tablaPonderacion.id_ponderacion)" style="width:150px;" class=" d-inline form-control select ms-3">
-                        <option disabled default value="">Seleccione Área</option>
-                        <option> <?php echo isset($_SESSION['area']); ?> </option>
-                      </select>
-                      <span class="d-inline badge bg-danger mt-2 ms-1">Dar clic y seleccionar su área en caso de que esta ponderación le pertenezca.</span>
-                    </div>
-                    <div class="col text-end">
-                      <button v-if="inputNewName!==tablaPonderacion.id_ponderacion" class="ms-1 btn px-1 py-0" style="background: #b0462f" @click="eliminarPonderacion(tablaPonderacion.id_ponderacion,tablaPonderacion.ponderacion)"><i class="bi bi-trash3-fill text-light"></i></button>
-                    </div>
-                  </div>
-                </div>
-                <div v-if="mostrar_ponderacion_id==tablaPonderacion.id_ponderacion" class="card-body text-dark">
-                  <div class="col-12 d-flex justify-content-center flex-wrap offset-col-12">
-                    <template v-for="equipo in consultaEAD">
-                      <div class="col-2 border-secondary mb-3 mx-2">
-                        <div class="card-header">
-                          <input type="checkbox" name="equipo" @click="asignarDesignarPonderacion(equipo[0].id,tablaPonderacion.id_ponderacion,$event)" :checked="equipo[0].id_ponderacion==tablaPonderacion.id_ponderacion" />
-                          <label class="ms-1 me-2">{{equipo[0].nombre_ead}}</label>
+            <div class="pond-tabla-scroll">
+              <table class="pond-tabla">
+                <thead>
+                  <tr>
+                    <th class="th-criterio">Criterios ({{ filasSC.length }})</th>
+                    <th class="nivel-retadora">Meta Retadora</th>
+                    <th class="nivel-entitlement">Entitlement</th>
+                    <th class="nivel-calculada">Meta Calculada</th>
+                    <th class="nivel-base">Línea Base</th>
+                    <th class="nivel-reprobatoria">Reprobatoria</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(elemento, index) in filasSC" :key="elemento.id || index">
+                    <td>
+                      <div class="pond-criterio-celda">
+                        <button
+                          type="button"
+                          class="pond-btn-mini quitar"
+                          @click="quitarCriterioNuevaPonderacion(index)"
+                          title="Quitar este criterio de mi nueva ponderación">
+                          <i class="bi bi-trash3-fill"></i>
+                        </button>
+                        <span>{{ elemento.nombre }}</span>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div class="pond-rango-grupo">
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">De</span>
+                          <input :id="'DeFila'+index+'Columna0'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">A</span>
+                          <input :id="'HastaFila'+index+'Columna0'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">Pts</span>
+                          <input :id="'PuntosFila'+index+'Columna0'" type="text" class="pond-rango-input pts">
                         </div>
                       </div>
-                    </template>
+                    </td>
+
+                    <td>
+                      <div class="pond-rango-grupo">
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">De</span>
+                          <input :id="'DeFila'+index+'Columna1'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">A</span>
+                          <input :id="'HastaFila'+index+'Columna1'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">Pts</span>
+                          <input :id="'PuntosFila'+index+'Columna1'" type="text" class="pond-rango-input pts">
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div class="pond-rango-grupo">
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">De</span>
+                          <input :id="'DeFila'+index+'Columna2'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">A</span>
+                          <input :id="'HastaFila'+index+'Columna2'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">Pts</span>
+                          <input :id="'PuntosFila'+index+'Columna2'" type="text" class="pond-rango-input pts">
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div class="pond-rango-grupo">
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">De</span>
+                          <input :id="'DeFila'+index+'Columna3'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">A</span>
+                          <input :id="'HastaFila'+index+'Columna3'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">Pts</span>
+                          <input :id="'PuntosFila'+index+'Columna3'" type="text" class="pond-rango-input pts">
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div class="pond-rango-grupo">
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">De</span>
+                          <input :id="'DeFila'+index+'Columna4'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">A</span>
+                          <input :id="'HastaFila'+index+'Columna4'" type="text" class="pond-rango-input">
+                        </div>
+                        <div class="pond-rango-item">
+                          <span class="pond-rango-tag">Pts</span>
+                          <input :id="'PuntosFila'+index+'Columna4'" type="text" class="pond-rango-input pts">
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pond-nueva-footer">
+              <button type="button" class="ui-btn ui-btn-exito" @click="guardarPonderacion()">
+                <i class="bi bi-floppy-fill"></i> Guardar Ponderación
+              </button>
+              <button type="button" class="ui-btn ui-btn-secundario" @click="cancelarPonderacion()">
+                Cancelar
+              </button>
+            </div>
+          </div>
+
+          <div v-if="ponderaciones.length > 0" class="pond-lista" :class="{ 'atenuada': nueva_ponderacion }">
+            <div
+              v-for="(tablaPonderacion, indexTablaPonderacion) in tablasPonderaciones"
+              :key="tablaPonderacion.id_ponderacion"
+              class="pond-card"
+              :class="{ 'abierta': mostrar_ponderacion_id == tablaPonderacion.id_ponderacion }">
+
+              <div class="pond-card-header">
+                <div class="pond-info-grupo">
+                  <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] == "Admin") { ?>
+                    <span class="ui-badge ui-badge-azul">
+                      {{ tablaPonderacion.nombreArea || 'Sin Área' }}
+                    </span>
+                  <?php } ?>
+
+                  <div
+                    v-if="inputNewName !== tablaPonderacion.id_ponderacion"
+                    class="pond-titulo-editable"
+                    @click="inputNuevoNombre(tablaPonderacion.id_ponderacion)"
+                    title="Clic para editar el nombre">
+                    <span>{{ tablaPonderacion.ponderacion }}</span>
+                    <i class="bi bi-pencil-fill"></i>
                   </div>
-                  <table class="table table-striped mt-2 mx-auto" style="font-size:0.9em; max-width: 1500px;">
+
+                  <div v-else class="pond-edit-nombre-inline">
+                    <input
+                      :id="'inputNombre'+indexTablaPonderacion"
+                      class="ui-input"
+                      type="text"
+                      :value="tablaPonderacion.ponderacion"
+                      @keyup.enter="actualizarNombrePonderacion(indexTablaPonderacion, tablaPonderacion.id_ponderacion)" />
+                    <button
+                      type="button"
+                      class="ui-btn-tabla editar"
+                      @click="actualizarNombrePonderacion(indexTablaPonderacion, tablaPonderacion.id_ponderacion)"
+                      title="Guardar nombre">
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="ui-btn-tabla eliminar"
+                      @click="inputNuevoNombre(tablaPonderacion.id_ponderacion)"
+                      title="Cancelar">
+                      <i class="bi bi-x-lg"></i>
+                    </button>
+                  </div>
+
+                  <div v-if="tablaPonderacion.area == 0" class="pond-area-alerta">
+                    <select
+                      v-model="selector_area"
+                      @change="insertarArea(tablaPonderacion.id_ponderacion)"
+                      class="ui-select">
+                      <option disabled default value="">Seleccione Área</option>
+                      <option><?php echo isset($_SESSION['area']) ? $_SESSION['area'] : ''; ?></option>
+                    </select>
+                    <span>
+                      <i class="bi bi-exclamation-circle-fill"></i>
+                      Selecciona tu área si esta ponderación te pertenece.
+                    </span>
+                  </div>
+                </div>
+
+                <div class="pond-acciones-header">
+                  <button
+                    v-if="mostrar_ponderacion_id != tablaPonderacion.id_ponderacion"
+                    type="button"
+                    class="ui-btn-tabla acceso"
+                    @click="MostrarOcultarPonderacion('Mostrar', tablaPonderacion.id_ponderacion)">
+                    <i class="bi bi-eye-fill"></i> Mostrar
+                  </button>
+                  <button
+                    v-else
+                    type="button"
+                    class="ui-btn-tabla"
+                    style="background-color: #1e293b; color: #ffffff;"
+                    @click="MostrarOcultarPonderacion('Ocultar', tablaPonderacion.id_ponderacion)">
+                    <i class="bi bi-eye-slash-fill"></i> Ocultar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="ui-btn-tabla editar"
+                    @click="copiarPonderacion(tablaPonderacion.id_ponderacion, tablaPonderacion.ponderacion)"
+                    title="Copiar y cargar en Nueva Ponderación">
+                    <i class="bi bi-copy"></i> Copiar
+                  </button>
+
+                  <button
+                    v-if="inputNewName !== tablaPonderacion.id_ponderacion"
+                    type="button"
+                    class="ui-btn-tabla eliminar"
+                    @click="eliminarPonderacion(tablaPonderacion.id_ponderacion, tablaPonderacion.ponderacion)"
+                    title="Eliminar ponderación">
+                    <i class="bi bi-trash3-fill"></i> Eliminar
+                  </button>
+                </div>
+              </div>
+
+              <div v-if="mostrar_ponderacion_id == tablaPonderacion.id_ponderacion" class="pond-card-body">
+                <div class="pond-equipos-box">
+                  <div class="pond-equipos-titulo">
+                    <i class="bi bi-people-fill"></i>
+                    Equipos EAD asignados a esta ponderación
+                  </div>
+
+                  <div class="pond-equipos-grid">
+                    <label
+                      v-for="equipo in consultaEAD"
+                      :key="equipo[0].id"
+                      class="pond-equipo-check"
+                      :class="{ 'asignado': equipo[0].id_ponderacion == tablaPonderacion.id_ponderacion }">
+                      <input
+                        type="checkbox"
+                        name="equipo"
+                        @click="asignarDesignarPonderacion(equipo[0].id, tablaPonderacion.id_ponderacion, $event)"
+                        :checked="equipo[0].id_ponderacion == tablaPonderacion.id_ponderacion" />
+                      <span>{{ equipo[0].nombre_ead }}</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="pond-ayuda-edicion">
+                  <i class="bi bi-info-circle-fill text-primary"></i>
+                  <span>Haz clic sobre las etiquetas <strong>De</strong>, <strong>A</strong> o <strong>Pts</strong> para habilitar el campo y presiona <strong>Enter</strong> para guardar el cambio.</span>
+                </div>
+
+                <div class="pond-tabla-scroll">
+                  <table class="pond-tabla">
                     <thead>
-                      <tr class="table-active text-center">
-                        <th style="min-width:200px;">Criterios</th>
-                        <th style="background: #35832D;" class="text-white shadow">Meta Retadora</th>
-                        <th style="background: #5EC271;">Entitlement</th>
-                        <th style="background: #66FF33;" class="shadow">Meta Calculada</th>
-                        <th class="bg-warning">Línea Base</th>
-                        <th class="bg-danger text-white shadow">Reprobatoria</th>
+                      <tr>
+                        <th class="th-criterio">Criterios</th>
+                        <th class="nivel-retadora">Meta Retadora</th>
+                        <th class="nivel-entitlement">Entitlement</th>
+                        <th class="nivel-calculada">Meta Calculada</th>
+                        <th class="nivel-base">Línea Base</th>
+                        <th class="nivel-reprobatoria">Reprobatoria</th>
                       </tr>
                     </thead>
                     <tbody>
+                      <tr v-for="(valoresPon, criterio, index) in datosTablaPonderacion[tablaPonderacion.id_ponderacion]" :key="criterio">
+                        <td>
+                          <div class="pond-criterio-celda">{{ criterio }}</div>
+                        </td>
 
-                      <tr class="middle-center" v-for="(valoresPon,criterio,index) in datosTablaPonderacion[tablaPonderacion.id_ponderacion]">
-                        <td class="border">{{criterio}}</td>
-                        <td class="border text-center table-active">
-                          <div class="input-group">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 0))">De:</span>
-                            <input :id="indexTablaPonderacion+'DeFila'+index+'Columna0'" :value="valoresPon[0].desde" type="text" class="form-control p-1 w-15 fw-semibold" @keyup.enter="saveDate(valoresPon[0].id,indexTablaPonderacion+'DeFila'+index+'Columna0','desde')" :disabled="inputDesactivado!==indexTablaPonderacion+'de'+(index * 5 + 0)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 0))">Hasta:</span>
-                            <input :id="indexTablaPonderacion+'HastaFila'+index+'Columna0'" :value="valoresPon[0].hasta" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[0].id,indexTablaPonderacion+'HastaFila'+index+'Columna0','hasta')" :disabled="inputDesactivado!==indexTablaPonderacion+'hasta'+(index * 5 + 0)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 0))">Pts:</span>
-                            <input :id="indexTablaPonderacion+'PuntosFila'+index+'Columna0'" :value="valoresPon[0].puntos" type="text" class="form-control p-1 fw-semibold text-primary" @keyup.enter="saveDate(valoresPon[0].id,indexTablaPonderacion+'PuntosFila'+index+'Columna0','puntos')" :disabled="inputDesactivado!==indexTablaPonderacion+'puntos'+(index * 5 + 0)">
+                        <td>
+                          <div class="pond-rango-grupo">
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 0))" title="Clic para editar">De</span>
+                              <input
+                                :id="indexTablaPonderacion+'DeFila'+index+'Columna0'"
+                                :value="valoresPon[0].desde"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[0].id, indexTablaPonderacion+'DeFila'+index+'Columna0', 'desde')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'de'+(index * 5 + 0)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 0))" title="Clic para editar">A</span>
+                              <input
+                                :id="indexTablaPonderacion+'HastaFila'+index+'Columna0'"
+                                :value="valoresPon[0].hasta"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[0].id, indexTablaPonderacion+'HastaFila'+index+'Columna0', 'hasta')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'hasta'+(index * 5 + 0)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 0))" title="Clic para editar">Pts</span>
+                              <input
+                                :id="indexTablaPonderacion+'PuntosFila'+index+'Columna0'"
+                                :value="valoresPon[0].puntos"
+                                type="text"
+                                class="pond-rango-input pts"
+                                @keyup.enter="saveDate(valoresPon[0].id, indexTablaPonderacion+'PuntosFila'+index+'Columna0', 'puntos')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'puntos'+(index * 5 + 0)">
+                            </div>
                           </div>
                         </td>
-                        <td class="border text-center">
-                          <div class="input-group">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 1))">De:</span>
-                            <input :id="indexTablaPonderacion+'DeFila'+index+'Columna1'" :value="valoresPon[1].desde" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[1].id,indexTablaPonderacion+'DeFila'+index+'Columna1','desde')" :disabled="inputDesactivado!==indexTablaPonderacion+'de'+(index * 5 + 1)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 1))">Hasta:</span>
-                            <input :id="indexTablaPonderacion+'HastaFila'+index+'Columna1'" :value="valoresPon[1].hasta" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[1].id,indexTablaPonderacion+'HastaFila'+index+'Columna1','hasta')" :disabled="inputDesactivado!==indexTablaPonderacion+'hasta'+(index * 5 + 1)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 1))">Pts:</span>
-                            <input :id="indexTablaPonderacion+'PuntosFila'+index+'Columna1'" :value="valoresPon[1].puntos" type="text" class="form-control p-1 fw-semibold text-primary" @keyup.enter="saveDate(valoresPon[1].id,indexTablaPonderacion+'PuntosFila'+index+'Columna1','puntos')" :disabled="inputDesactivado!==indexTablaPonderacion+'puntos'+(index * 5 + 1)">
+
+                        <td>
+                          <div class="pond-rango-grupo">
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 1))" title="Clic para editar">De</span>
+                              <input
+                                :id="indexTablaPonderacion+'DeFila'+index+'Columna1'"
+                                :value="valoresPon[1].desde"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[1].id, indexTablaPonderacion+'DeFila'+index+'Columna1', 'desde')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'de'+(index * 5 + 1)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 1))" title="Clic para editar">A</span>
+                              <input
+                                :id="indexTablaPonderacion+'HastaFila'+index+'Columna1'"
+                                :value="valoresPon[1].hasta"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[1].id, indexTablaPonderacion+'HastaFila'+index+'Columna1', 'hasta')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'hasta'+(index * 5 + 1)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 1))" title="Clic para editar">Pts</span>
+                              <input
+                                :id="indexTablaPonderacion+'PuntosFila'+index+'Columna1'"
+                                :value="valoresPon[1].puntos"
+                                type="text"
+                                class="pond-rango-input pts"
+                                @keyup.enter="saveDate(valoresPon[1].id, indexTablaPonderacion+'PuntosFila'+index+'Columna1', 'puntos')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'puntos'+(index * 5 + 1)">
+                            </div>
                           </div>
                         </td>
-                        <td class="border text-center table-active ">
-                          <div class="input-group">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 2))">De:</span>
-                            <input :id="indexTablaPonderacion+'DeFila'+index+'Columna2'" :value="valoresPon[2].desde" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[2].id,indexTablaPonderacion+'DeFila'+index+'Columna2','desde')" :disabled="inputDesactivado!==indexTablaPonderacion+'de'+(index * 5 + 2)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 2))">Hasta:</span>
-                            <input :id="indexTablaPonderacion+'HastaFila'+index+'Columna2'" :value="valoresPon[2].hasta" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[2].id,indexTablaPonderacion+'HastaFila'+index+'Columna2','hasta')" :disabled="inputDesactivado!==indexTablaPonderacion+'hasta'+(index * 5 + 2)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 2))">Pts:</span>
-                            <input :id="indexTablaPonderacion+'PuntosFila'+index+'Columna2'" :value="valoresPon[2].puntos" type="text" class="form-control p-1 fw-semibold text-primary" @keyup.enter="saveDate(valoresPon[2].id,indexTablaPonderacion+'PuntosFila'+index+'Columna2','puntos')" :disabled="inputDesactivado!==indexTablaPonderacion+'puntos'+(index * 5 + 2)">
+
+                        <td>
+                          <div class="pond-rango-grupo">
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 2))" title="Clic para editar">De</span>
+                              <input
+                                :id="indexTablaPonderacion+'DeFila'+index+'Columna2'"
+                                :value="valoresPon[2].desde"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[2].id, indexTablaPonderacion+'DeFila'+index+'Columna2', 'desde')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'de'+(index * 5 + 2)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 2))" title="Clic para editar">A</span>
+                              <input
+                                :id="indexTablaPonderacion+'HastaFila'+index+'Columna2'"
+                                :value="valoresPon[2].hasta"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[2].id, indexTablaPonderacion+'HastaFila'+index+'Columna2', 'hasta')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'hasta'+(index * 5 + 2)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 2))" title="Clic para editar">Pts</span>
+                              <input
+                                :id="indexTablaPonderacion+'PuntosFila'+index+'Columna2'"
+                                :value="valoresPon[2].puntos"
+                                type="text"
+                                class="pond-rango-input pts"
+                                @keyup.enter="saveDate(valoresPon[2].id, indexTablaPonderacion+'PuntosFila'+index+'Columna2', 'puntos')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'puntos'+(index * 5 + 2)">
+                            </div>
                           </div>
                         </td>
-                        <td class="border text-center">
-                          <div class="input-group">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 3))">De:</span>
-                            <input :id="indexTablaPonderacion+'DeFila'+index+'Columna3'" :value="valoresPon[3].desde" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[3].id,indexTablaPonderacion+'DeFila'+index+'Columna3','desde')" :disabled="inputDesactivado!==indexTablaPonderacion+'de'+(index * 5 + 3)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 3))">Hasta:</span>
-                            <input :id="indexTablaPonderacion+'HastaFila'+index+'Columna3'" :value="valoresPon[3].hasta" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[3].id,indexTablaPonderacion+'HastaFila'+index+'Columna3','hasta')" :disabled="inputDesactivado!==indexTablaPonderacion+'hasta'+(index * 5 + 3)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 3))">Pts:</span>
-                            <input :id="indexTablaPonderacion+'PuntosFila'+index+'Columna3'" :value="valoresPon[3].puntos" type="text" class="form-control p-1 fw-semibold text-primary" @keyup.enter="saveDate(valoresPon[3].id,indexTablaPonderacion+'PuntosFila'+index+'Columna3','puntos')" :disabled="inputDesactivado!==indexTablaPonderacion+'puntos'+(index * 5 + 3)">
+
+                        <td>
+                          <div class="pond-rango-grupo">
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 3))" title="Clic para editar">De</span>
+                              <input
+                                :id="indexTablaPonderacion+'DeFila'+index+'Columna3'"
+                                :value="valoresPon[3].desde"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[3].id, indexTablaPonderacion+'DeFila'+index+'Columna3', 'desde')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'de'+(index * 5 + 3)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 3))" title="Clic para editar">A</span>
+                              <input
+                                :id="indexTablaPonderacion+'HastaFila'+index+'Columna3'"
+                                :value="valoresPon[3].hasta"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[3].id, indexTablaPonderacion+'HastaFila'+index+'Columna3', 'hasta')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'hasta'+(index * 5 + 3)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 3))" title="Clic para editar">Pts</span>
+                              <input
+                                :id="indexTablaPonderacion+'PuntosFila'+index+'Columna3'"
+                                :value="valoresPon[3].puntos"
+                                type="text"
+                                class="pond-rango-input pts"
+                                @keyup.enter="saveDate(valoresPon[3].id, indexTablaPonderacion+'PuntosFila'+index+'Columna3', 'puntos')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'puntos'+(index * 5 + 3)">
+                            </div>
                           </div>
                         </td>
-                        <td class="border text-center table-active">
-                          <div class="input-group">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 4))">De:</span>
-                            <input :id="indexTablaPonderacion+'DeFila'+index+'Columna4'" :value="valoresPon[4].desde" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[4].id,indexTablaPonderacion+'DeFila'+index+'Columna4','desde')" :disabled="inputDesactivado!==indexTablaPonderacion+'de'+(index * 5 + 4)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 4))">Hasta:</span>
-                            <input :id="indexTablaPonderacion+'HastaFila'+index+'Columna4'" :value="valoresPon[4].hasta" type="text" class="form-control p-1 fw-semibold" @keyup.enter="saveDate(valoresPon[4].id,indexTablaPonderacion+'HastaFila'+index+'Columna4','hasta')" :disabled="inputDesactivado!==indexTablaPonderacion+'hasta'+(index * 5 + 4)">
-                            <span class="input-group-text" style="font-size:0.8em; cursor:pointer" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 4))">Pts:</span>
-                            <input :id="indexTablaPonderacion+'PuntosFila'+index+'Columna4'" :value="valoresPon[4].puntos" type="text" class="form-control p-1 fw-semibold text-primary" @keyup.enter="saveDate(valoresPon[4].id,indexTablaPonderacion+'PuntosFila'+index+'Columna4','puntos')" :disabled="inputDesactivado!==indexTablaPonderacion+'puntos'+(index * 5 + 4)">
+
+                        <td>
+                          <div class="pond-rango-grupo">
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'de'+(index * 5 + 4))" title="Clic para editar">De</span>
+                              <input
+                                :id="indexTablaPonderacion+'DeFila'+index+'Columna4'"
+                                :value="valoresPon[4].desde"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[4].id, indexTablaPonderacion+'DeFila'+index+'Columna4', 'desde')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'de'+(index * 5 + 4)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'hasta'+(index * 5 + 4))" title="Clic para editar">A</span>
+                              <input
+                                :id="indexTablaPonderacion+'HastaFila'+index+'Columna4'"
+                                :value="valoresPon[4].hasta"
+                                type="text"
+                                class="pond-rango-input"
+                                @keyup.enter="saveDate(valoresPon[4].id, indexTablaPonderacion+'HastaFila'+index+'Columna4', 'hasta')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'hasta'+(index * 5 + 4)">
+                            </div>
+                            <div class="pond-rango-item">
+                              <span class="pond-rango-tag editable" @click="inputEditar(indexTablaPonderacion+'puntos'+(index * 5 + 4))" title="Clic para editar">Pts</span>
+                              <input
+                                :id="indexTablaPonderacion+'PuntosFila'+index+'Columna4'"
+                                :value="valoresPon[4].puntos"
+                                type="text"
+                                class="pond-rango-input pts"
+                                @keyup.enter="saveDate(valoresPon[4].id, indexTablaPonderacion+'PuntosFila'+index+'Columna4', 'puntos')"
+                                :disabled="inputDesactivado !== indexTablaPonderacion+'puntos'+(index * 5 + 4)">
+                            </div>
                           </div>
                         </td>
                       </tr>
-
                     </tbody>
                   </table>
                 </div>
@@ -3352,44 +3646,45 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
             </div>
           </div>
 
-          <!--///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////-->
-        </div> <!--Fin scroll Fin Consulta Ponderaciones-->
-        <div v-show="ponderaciones.length<=0" class="col-12 text-center">
-          <span class="badge bg-secondary text-bg-primary">No existen ponderaciones creadas</span>
+          <div v-show="ponderaciones.length <= 0" class="estado-vacio">
+            <i class="bi bi-sliders"></i>
+            <h6>No existen ponderaciones creadas</h6>
+            <small>Haz clic en "Nueva Ponderación" para crear la primera.</small>
+          </div>
         </div>
 
-        <!-- Modal -->
         <div class="modal fade" id="modalNuevoCriterio" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-xl">
+          <div class="modal-dialog modal-dialog-centered modal-md">
             <div class="modal-content">
               <div class="modal-header">
-                <h5 class="modal-title fs-5" id="staticBackdropLabel">Nuevo Criterio</h5>
+                <h5 class="modal-title" id="staticBackdropLabel">Nuevo Criterio</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @click="cerrarModalNuevoCriterio()"></button>
               </div>
               <div class="modal-body">
-                <div class="input-group mb-3 w-75">
-                  <span class="input-group-text w-25" style="font-size:0.8em">Nombre</span>
-                  <input type="text" v-model="nombre_nuevo_criterio" class="form-control" placeholder="Eficiencia">
+                <div class="ui-campo">
+                  <label class="ui-label">Nombre del Criterio</label>
+                  <input type="text" v-model="nombre_nuevo_criterio" class="ui-input" placeholder="Ej. Eficiencia">
                 </div>
-                <div class="input-group mb-3 w-75">
-                  <span class="input-group-text  w-25" style="font-size:0.8em">Tipo de criterio</span>
-                  <select class="form-select" v-model="tipo_criterio" style="font-size: 0.7em;">
-                    <option value="" disabled>Seleccione tipo criterio..</option>
-                    <option value="Gráfica">Gráfica (Ejemplo: "Rechazos","Merma").</option>
-                    <option value="Input">Input (Ejemplo: "Plomo en Sangre","Sugerencias").</option>
+                <div class="ui-campo" style="margin-bottom: 0;">
+                  <label class="ui-label">Tipo de Criterio</label>
+                  <select class="ui-select" v-model="tipo_criterio">
+                    <option value="" disabled>Seleccione tipo de criterio...</option>
+                    <option value="Gráfica">Gráfica (Ejemplo: "Rechazos", "Merma")</option>
+                    <option value="Input">Input (Ejemplo: "Plomo en Sangre", "Sugerencias")</option>
                   </select>
                 </div>
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @click="cerrarModalNuevoCriterio()">Cancelar</button>
-                <button type="button" class="btn btn-primary" @click="guardarNuevoCriterio()">Guardar</button>
+                <button type="button" class="ui-btn ui-btn-secundario" data-bs-dismiss="modal" @click="cerrarModalNuevoCriterio()">Cancelar</button>
+                <button type="button" class="ui-btn ui-btn-primario" @click="guardarNuevoCriterio()">
+                  <i class="bi bi-floppy-fill"></i> Guardar
+                </button>
               </div>
             </div>
           </div>
         </div>
-        <!--FIN MODAL-->
-
       </div>
+
       <!--///////////////////////////////////////-->
       <div v-if="ventana == 'Graficas'">
         <div class="row d-flex barra-gris justify-content-center" style="font-size: 0.9em;">
