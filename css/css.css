@@ -6495,3 +6495,210 @@ input[type="number"].preg-input,
     justify-content: flex-end;
   }
 }
+
+/* GRAFICAS */
+
+.graf-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.graf-filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (max-width: 1120px) {
+  .graf-filtros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .graf-filtros-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graf-filtros-grid .ui-campo {
+  margin-bottom: 0;
+}
+
+.graf-alerta-sin-pond {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.graf-dias-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.graf-tabla-dias {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.graf-tabla-dias th.graf-col-fija {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  min-width: 135px;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #1e293b;
+  color: #ffffff;
+  border-right: 2px solid #0f172a;
+}
+
+.graf-tabla-dias tr.fila-valores th.graf-col-fija {
+  background-color: #8b0f0f;
+  border-right-color: #630a0a;
+}
+
+.graf-tabla-dias th.graf-dia-header {
+  min-width: 46px;
+  padding: 0.55rem 0.25rem;
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.76rem;
+  border-bottom: 2px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+}
+
+.graf-tabla-dias th.graf-total-header {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  min-width: 92px;
+  padding: 0.55rem 0.65rem;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-left: 2px solid #0f172a;
+}
+
+.graf-tabla-dias td.graf-celda-dia {
+  padding: 0.35rem 0.25rem;
+  border-right: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+
+.graf-tabla-dias td.graf-celda-total {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  padding: 0.5rem 0.65rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 0.86rem;
+  border-left: 2px solid #fde68a;
+}
+
+.graf-tabla-dias td.graf-celda-total.es-promedio {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-left-color: #bae6fd;
+}
+
+input[type="number"].graf-input-dia {
+  width: 44px;
+  height: 32px;
+  padding: 0 0.2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input[type="number"].graf-input-dia:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background-color: #ffffff;
+}
+
+input[type="number"].graf-input-dia:focus {
+  outline: none;
+  border-color: #10b981;
+  background-color: #ecfdf5;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+input[type="number"].graf-input-dia:disabled,
+input[type="number"].graf-input-dia.disabled-class {
+  background-color: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  cursor: not-allowed;
+}
+
+.graf-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 1rem 1.35rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.graf-chart-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.graf-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .graf-canvas-wrapper {
+    height: 300px;
+    padding: 0.85rem;
+  }
+}
+
+.graf-footer-atras {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
