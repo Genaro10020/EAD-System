@@ -3686,131 +3686,175 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
       </div>
 
       <!--///////////////////////////////////////-->
-      <div v-if="ventana == 'Graficas'">
-        <div class="row d-flex barra-gris justify-content-center" style="font-size: 0.9em;">
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="input-group my-3">
-              <span class="input-group-text w-25" style="font-size: 0.9em;" style="width:100px">Equipo</span>
-              <select class="w-50" v-model="equipo_grafica" @change="consultarCriterios(),consultadoValoresGrafica()">
-                <?php if (isset($_SESSION['tipo_acceso']) && $_SESSION['tipo_acceso'] == 'ColaboradorLider') { ?>
-                  <option v-for="equipos in consultaEAD" :value="equipos.id+'<->'+equipos.nombre_ead+'<->'+equipos.planta+'<->'+equipos.area">{{equipos.nombre_ead}}</option>
-                <?php } else { ?>
-                  <option value="" disabled>Seleccione...</option>
-                  <option v-for="equipos in consultaEAD" :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area">{{equipos[0].nombre_ead}}</option>
-                <?php } ?>
-              </select>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="input-group my-3 ">
-              <span class="input-group-text w-25" style="font-size: 0.9em;" style="width:100px">Tabla</span>
-              <select v-if="equipo_grafica=='' || criterioGrafica.length>0" class="w-50" v-model="idCriterioGrafica" @change="consultadoValoresGrafica()">
-                <option value="" disabled>Seleccione...</option>
-                <option v-for="grafica in criterioGrafica" :value="grafica.id">{{ grafica.nombre }}</option>
-              </select>
-              <span v-if="criterioGrafica.length<=0 && equipo_grafica!=''" class="w-50 badge bg-danger my-auto pt-1 pb-1" style="white-space: normal;">Sin ponderación asignada, seleccione ponderación en Menú Ponderación</span>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="input-group my-3">
-              <span class="input-group-text w-25" style="font-size: 0.9em;" style="width:100px">Año</span>
-              <select class="w-50" v-model="anio_grafica" @change="consultadoValoresGrafica()">
-                <option value="" disabled>Seleccione...</option>
-                <option v-for="anio in anios" :value="anio">{{anio}}</option>
-              </select>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="input-group my-3">
-              <span class="input-group-text w-25" style="font-size: 0.9em;" style="width:100px">Mes</span>
-              <select class="w-50" v-model="mes_grafica" @change="consultadoValoresGrafica()">
-                <option value="" disabled>Seleccione...</option>
-                <option v-for="mes in meses" :value="mes">{{mes}}</option>
-              </select>
-            </div>
-          </div>
-        </div>
+      <div v-if="ventana == 'Graficas'" class="ui-vista">
+        <div class="graf-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-graph-up-arrow"></i>
+                  Seguimiento de Indicadores y Gráficas
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Selecciona el equipo, criterio, año y mes para capturar o visualizar el comportamiento diario.
+                </span>
+              </div>
 
-        <!--/////////////////////////////////////////////////////////////////GRAFICA -->
-        <div class="row d-flex" v-if="idCriterioGrafica!='' && equipo_grafica!='' && anio_grafica!='' && mes_grafica!='' && criterioGrafica.length>0">
-          <div class="col-12">
-            <div class="scroll-w col-12"><!--dias-->
-              <table class="text-center mx-auto my-2">
-                <thead class="sticky-top">
-                  <tr>
+              <div v-if="equipo_grafica" style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <span class="ui-badge ui-badge-neutro">{{ equipo_grafica.split('<->')[2] }}</span>
+                <span class="ui-badge ui-badge-rojo">{{ equipo_grafica.split('<->')[3] }}</span>
+              </div>
+            </div>
 
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th class="border border-dark text-white bg-secondary" style="font-size: 13px;">
-                      Día
-                    </th>
-                    <td v-for="(i,index) in diasDelMesAnio()" class="border border-dark" style="height: 20px; width: 40px; font-size: 13px;">
-                      {{i}}
-                    </td>
-                    <td v-if="idCriterioGrafica == 2" class="border border-dark text-white bg-secondary" style="font-size: 13px;">
-                      Promedio
-                    </td>
-                    <td v-else class="border border-dark text-white bg-secondary" style="font-size: 13px;">
-                      Suma
-                    </td>
-                  </tr>
-                  <tr>
-                    <th class="border border-dark text-white bg-secondary" style="font-size: 13px;">
-                      {{nombreDelCriterio}}
-                    </th>
-                    <td v-for="(i,index) in diasDelMesAnio()" class="border border-dark" style="height: 20px; width: 40px;">
-                      <input :id="'grafica'+index" :value="datosGrafica[index]"
-                        :disabled="comprobando(index+1)" :class="{'disabled-class': comprobando(index+1)}" @change="insertandoValores(index)" @keyup.enter="insertandoValores(index)" class="inpus-number-graficas text-center" type="number"> <!--  :class="{'bg-warning':habilitar || ((index+1) < diaActual),'bg-success':habilitar || ((index+1) < diaActual)} --><!--@blur="insertandoValores(index)"-->
-                    </td>
-                    <td v-if="idCriterioGrafica == 2" class="border border-dark text-white bg-secondary" style="font-size: 13px;">
-                      {{promMermayDesperdicio}}
-                    </td>
-                    <td v-else class=" border border-dark" style="background-color: #FFFF00; font-size: 13px; height: 20px; width: 60px;">
-                      {{sumaTabla}}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="ui-card-body">
+              <div class="graf-filtros-grid">
+                <div class="ui-campo">
+                  <label class="ui-label">Equipo EAD</label>
+                  <select class="ui-select" v-model="equipo_grafica" @change="consultarCriterios(), consultadoValoresGrafica()">
+                    <?php if (isset($_SESSION['tipo_acceso']) && $_SESSION['tipo_acceso'] == 'ColaboradorLider') { ?>
+                      <option v-for="equipos in consultaEAD" :key="equipos.id" :value="equipos.id+'<->'+equipos.nombre_ead+'<->'+equipos.planta+'<->'+equipos.area">
+                        {{ equipos.nombre_ead }}
+                      </option>
+                    <?php } else { ?>
+                      <option value="" disabled>Seleccione equipo...</option>
+                      <option v-for="equipos in consultaEAD" :key="equipos[0].id" :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area">
+                        {{ equipos[0].nombre_ead }}
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Tabla / Criterio</label>
+                  <select
+                    v-if="equipo_grafica=='' || criterioGrafica.length>0"
+                    class="ui-select"
+                    v-model="idCriterioGrafica"
+                    @change="consultadoValoresGrafica()">
+                    <option value="" disabled>Seleccione criterio...</option>
+                    <option v-for="grafica in criterioGrafica" :key="grafica.id" :value="grafica.id">
+                      {{ grafica.nombre }}
+                    </option>
+                  </select>
+                  <div v-else class="graf-alerta-sin-pond">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>Sin ponderación asignada (asígnala en Menú Ponderación)</span>
+                  </div>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Año</label>
+                  <select class="ui-select" v-model="anio_grafica" @change="consultadoValoresGrafica()">
+                    <option value="" disabled>Seleccione año...</option>
+                    <option v-for="anio in anios" :key="anio" :value="anio">{{ anio }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Mes</label>
+                  <select class="ui-select" v-model="mes_grafica" @change="consultadoValoresGrafica()">
+                    <option value="" disabled>Seleccione mes...</option>
+                    <option v-for="mes in meses" :key="mes" :value="mes">{{ mes }}</option>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-12 ">
-            <div class="d-flex col-12 col-lg-10 col-xl-8 mx-auto bg-warning text-center" style="height:55vh">
-              <table class="text-center table table-bordered">
-                <thead>
 
-                </thead>
-                <tbody>
-                  <tr class="tabla-encabezado">
-                    <th class=" text-center  border border-dark" style="background-color: #002060; color: white; font-size: 14px;">Gráfica </th>
-                  </tr>
-                  <tr>
-                    <th class=" text-center  border border-dark" style="background-color: #B7DEE8; font-size: 12px;">Meta</th>
-                  </tr>
-                  <tr>
-                    <th class=" text-center  border border-dark" style="background-color: #DDD9C4; font-size: 12px;">NOMBRE DE EQUIPO EAD</th>
-                  </tr>
-                  <td class="border border-dark">
-                    <div id="divCanvas" class="d-flex col-12 col-lg-10 col-xl-8 mx-auto">
-                      <canvas id="myChart" class="w-100"></canvas>
-                    </div>
-                  </td>
-                  </tr>
-                </tbody>
-              </table>
+          <template v-if="idCriterioGrafica!='' && equipo_grafica!='' && anio_grafica!='' && mes_grafica!='' && criterioGrafica.length>0">
+            <div class="ui-card ui-card-neutra">
+              <div class="ui-card-header">
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-calendar3"></i>
+                  Registro Diario — {{ nombreDelCriterio }}
+                </h6>
+                <span class="ui-card-subtitulo">{{ mes_grafica }} {{ anio_grafica }}</span>
+              </div>
+
+              <div class="graf-dias-scroll">
+                <table class="graf-tabla-dias">
+                  <thead>
+                    <tr>
+                      <th class="graf-col-fija">Día</th>
+                      <th v-for="(i, index) in diasDelMesAnio()" :key="'h-'+index" class="graf-dia-header">
+                        {{ i }}
+                      </th>
+                      <th class="graf-total-header">
+                        {{ idCriterioGrafica == 2 ? 'Promedio' : 'Suma' }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="fila-valores">
+                      <th class="graf-col-fija">{{ nombreDelCriterio }}</th>
+                      <td v-for="(i, index) in diasDelMesAnio()" :key="'d-'+index" class="graf-celda-dia">
+                        <input
+                          :id="'grafica'+index"
+                          :value="datosGrafica[index]"
+                          :disabled="comprobando(index+1)"
+                          :class="{'disabled-class': comprobando(index+1)}"
+                          @change="insertandoValores(index)"
+                          @keyup.enter="insertandoValores(index)"
+                          class="graf-input-dia"
+                          type="number">
+                      </td>
+                      <td v-if="idCriterioGrafica == 2" class="graf-celda-total es-promedio">
+                        {{ promMermayDesperdicio }}
+                      </td>
+                      <td v-else class="graf-celda-total">
+                        {{ sumaTabla }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div class="scroll2 col-12 col-lg-10 col-xl-8  mx-auto">
-              <!--Tabla compromisos-->
-              <?php include("tabla_compromisos.php") ?>
-              <!---->
+
+            <div class="ui-card">
+              <div class="graf-chart-header">
+                <div>
+                  <h6 class="ui-card-titulo">
+                    <i class="bi bi-bar-chart-line-fill"></i>
+                    Comportamiento Mensual: {{ nombreDelCriterio }}
+                  </h6>
+                  <span style="font-size: 0.78rem; color: #64748b;">
+                    Equipo: <strong>{{ equipo_grafica.split('<->')[1] }}</strong> • Periodo: {{ mes_grafica }} {{ anio_grafica }}
+                  </span>
+                </div>
+
+                <div class="graf-chart-meta">
+                  <span class="ui-badge ui-badge-neutro">
+                    {{ idCriterioGrafica == 2 ? 'Promedio:' : 'Acumulado:' }}
+                    <strong style="margin-left: 4px;">{{ idCriterioGrafica == 2 ? promMermayDesperdicio : sumaTabla }}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div class="graf-canvas-wrapper">
+                <canvas id="myChart"></canvas>
+              </div>
             </div>
+
+            <div class="ui-card ui-card-neutra">
+              <div class="ui-card-body">
+                <?php include("tabla_compromisos.php") ?>
+              </div>
+            </div>
+          </template>
+
+          <div v-else class="estado-vacio">
+            <i class="bi bi-bar-chart-steps"></i>
+            <h6>Selecciona los filtros superiores para visualizar la gráfica</h6>
+            <small>Elige un Equipo EAD, una Tabla/Criterio, el Año y el Mes.</small>
           </div>
-        </div>
-        <div id="opciones" style="min-height:5vh; max-height:5vh;" class=" d-flex align-items-center justify-content-center ">
-          <div class="row text-center mb-2 d-flex justify-content-center align-items-center">
-            <div v-if="seguimiento==false" @click="redireccionar('Atras')" class="btn_principal_coloborador text-center col-12 d-flex align-items-center justify-content-center" style="cursor: pointer">
-              <div> <img src="img/app_atras.png" class="img-fluid" alt="..." style=" width: 50px;"></div>
+
+          <div v-if="seguimiento==false" class="graf-footer-atras">
+            <div
+              @click="redireccionar('Atras')"
+              class="btn_principal_coloborador d-flex align-items-center justify-content-center"
+              style="cursor: pointer"
+              title="Regresar">
+              <img src="img/app_atras.png" class="img-fluid" alt="Atrás" style="width: 50px;">
             </div>
           </div>
         </div>
