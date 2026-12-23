@@ -6702,3 +6702,24 @@ input[type="number"].graf-input-dia.disabled-class {
   justify-content: center;
   padding-top: 0.5rem;
 }
+
+/* GRAFICAS */
+
+.ui-tabla tbody tr.causa-fila-nueva {
+  background-color: #f0fdf4;
+}
+
+.ui-tabla tbody tr.causa-fila-editando {
+  background-color: #fffbeb !important;
+}
+
+.causa-input-celda,
+.causa-select-celda {
+  height: 34px;
+  font-size: 0.82rem;
+}
+
+.causa-texto-detalle {
+  line-height: 1.45;
+  color: #334155;
+}
