@@ -7065,24 +7065,26 @@ const app = {
         let nombreCriterio = "";
         let tipoOPeracion = "";
         if (selectedItem) {
-          nombreCriterio = selectedItem.nombre; //Nombre criterio
-          tipoOPeracion = selectedItem.operacion; //Operacion a realizar del criterio
+          nombreCriterio = selectedItem.nombre;
+          tipoOPeracion = selectedItem.operacion;
           this.nombreDelCriterio = nombreCriterio;
           if (tipoOPeracion == "Promedio") {
-            suma = this.datosGrafica.reduce((total, valor) => {
+            const suma = this.datosGrafica.reduce((total, valor) => {
               if (isNaN(valor) || valor === null) {
                 return total + 0;
               } else {
                 return total + valor;
               }
             }, 0);
-            let elementos = this.datosGrafica.filter((element) => {
-              //elimino los datos nulos, para tomar el valor de los datos no vacios
+            const elementos = this.datosGrafica.filter((element) => {
               return (
                 element !== "" && element !== null && element !== undefined
               );
             });
-            this.sumaTabla = (suma / elementos.length).toFixed(2);
+            this.sumaTabla =
+              elementos.length > 0
+                ? (suma / elementos.length).toFixed(2)
+                : "0.00";
           }
         }
 
@@ -7092,34 +7094,107 @@ const app = {
           return;
         }
 
-        // Destruye el gráfico existente si ya existe
         let existingChart = Chart.getChart(ctx);
         if (existingChart) {
           existingChart.destroy();
         }
 
+        const totalDias = this.diasDelMesAnio() || 31;
+        const etiquetasDias = Array.from(
+          { length: totalDias },
+          (_, idx) => idx + 1,
+        );
+        const valoresMes = etiquetasDias.map((_, idx) =>
+          this.datosGrafica[idx] !== undefined ? this.datosGrafica[idx] : null,
+        );
+
+        const context2D = ctx.getContext("2d");
+        const gradiente = context2D.createLinearGradient(0, 0, 0, 380);
+        gradiente.addColorStop(0, "rgba(139, 15, 15, 0.24)");
+        gradiente.addColorStop(1, "rgba(139, 15, 15, 0.0)");
+
         new Chart(ctx, {
           type: "line",
           data: {
-            labels: [
-              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-              20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
-            ],
+            labels: etiquetasDias,
             datasets: [
               {
                 label: nombreCriterio,
-                data: this.datosGrafica,
-                borderWidth: 1,
+                data: valoresMes,
+                borderColor: "#8b0f0f",
+                backgroundColor: gradiente,
+                borderWidth: 3,
+                fill: true,
+                tension: 0.35,
+                spanGaps: true,
+                pointBackgroundColor: "#8b0f0f",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                pointHoverBackgroundColor: "#b80e0e",
+                pointHoverBorderColor: "#ffffff",
+                pointHoverBorderWidth: 2,
               },
             ],
           },
           options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+              mode: "index",
+              intersect: false,
+            },
+            plugins: {
+              legend: {
+                display: false,
+              },
+              tooltip: {
+                backgroundColor: "#1e293b",
+                titleColor: "#f8fafc",
+                bodyColor: "#ffffff",
+                borderColor: "#334155",
+                borderWidth: 1,
+                padding: 10,
+                cornerRadius: 8,
+                displayColors: false,
+                callbacks: {
+                  title: (items) =>
+                    `Día ${items[0].label} • ${this.mes_grafica} ${this.anio_grafica}`,
+                  label: (context) => `${nombreCriterio}: ${context.parsed.y}`,
+                },
+              },
+            },
             scales: {
               y: {
                 beginAtZero: true,
+                border: { display: false },
+                grid: {
+                  color: "#e2e8f0",
+                  tickLength: 0,
+                },
+                ticks: {
+                  color: "#64748b",
+                  font: { size: 12, weight: "500" },
+                  padding: 8,
+                },
               },
               x: {
-                beginAtZero: true,
+                border: { display: false },
+                grid: {
+                  display: false,
+                },
+                ticks: {
+                  color: "#64748b",
+                  font: { size: 12, weight: "600" },
+                  padding: 6,
+                },
+                title: {
+                  display: true,
+                  text: "Días del mes",
+                  color: "#94a3b8",
+                  font: { size: 11, weight: "600" },
+                },
               },
             },
           },
