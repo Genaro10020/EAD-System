@@ -3861,177 +3861,260 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
       </div>
 
       <!--////////////////////////////////////////////////////////////////-->
-      <div v-if="ventana=='ScoreCard'" class="row" style="font-size:0.9em"> <!--bloque SCORECARD-->
-        <div class="d-flex justify-content-center pt-3 text-center">
-          <div>
-            <span class="mx-2">Equipo: </span>
-            <select v-model="equipo_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-
-
-              <?php if ($_SESSION['tipo_acceso'] == 'ColaboradorLider' || $_SESSION['tipo_acceso'] == 'Supervisor') { ?>
-                <option v-for="equipos in consultaEAD" :value="equipos.id+'<->'+equipos.nombre_ead+'<->'+equipos.planta+'<->'+equipos.area+'<->'+equipos.id_ponderacion">{{equipos.nombre_ead}}</option><!-- :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area+'<->'+equipos[0].id_ponderacion" --><!-- {{equipos[0].nombre_ead}} -->
-              <?php } else { ?>
-                <option value="" disabled>Seleccione...</option>
-                <option v-for="equipos in consultaEAD" :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area+'<->'+equipos[0].id_ponderacion">{{equipos[0].nombre_ead}}</option><!-- :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area+'<->'+equipos[0].id_ponderacion" --><!-- {{equipos[0].nombre_ead}} -->
-              <?php } ?>
-              <!-- VERIFICA CMO AGREGAR CONDICION DE TIPO DE CCESO EN LAS OPCIONES DE ESTE SELECT -->
-            </select>
-          </div>
-          <div>
-            <span class="mx-2">Año: </span>
-            <select v-model="anio_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-              <option disabled default value="">Seleccione...</option>
-              <option v-for="anio in anios" :value="anio">{{anio}}</option>
-            </select>
-          </div>
-          <div>
-            <span class="mx-2">Mes: </span>
-            <select v-model="mes_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-              <option disabled default value="">Seleccione...</option>
-              <option v-for="mes in meses" :value="mes">{{mes}}</option>
-            </select>
-          </div>
-          <!-- <div>
-                        <span class="mx-2">Ponderacion: </span>
-                        <select v-model="ponderacion_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-                            <option disabled default value="">Seleccione...</option>
-                            <option v-for="ponderacion in ponderacionesFiltradas" :value="ponderacion.id">{{ponderacion.ponderacion}}</option>
-                        </select>
-                    </div> -->
-        </div>
-        <div class="col-12  d-flex justify-content-center mt-2">
-          <span v-show="equipo_score.split('<->')[4]==''" class="badge rounded-pill bg-warning text-dark">Equipo sin ponderacion asignada</span>
-        </div>
-        <div class="col-12 d-flex justify-content-center mx-auto">
-          <div class="scroll-w">
-            <div v-if="equipo_score != '' && anio_score != '' && mes_score != ''" class="col-12 d-flex justify-content-center" style="min-width:1200px">
-              <label v-if="nombrePonderacionAsignada!=''" style="font-size:0.8em"> Ponderacion: <span class="badge bg-success"> {{ nombrePonderacionAsignada }}</span></label>
-              <span v-else class="badge bg-danger">Sin Ponderacion Asignada</span>
-            </div>
-            <table style="max-width:1400px; min-width:1200px" class="mt-2 table table-bordered  mb-5 table  table-bordered border-dark text-center">
-              <thead>
-                <tr>
-                  <!--<th class="bg-dark"></th>-->
-                  <th class="columna-color-criterios"></th>
-                  <!--<th scope="row" class="bg-dark text-light">Unidades</th>-->
-                  <th scope="row" class="columna-color-criterios">Valor actual</th>
-                  <th scope="row" class="columna-color-criterios">Puntos obtenidos</th>
-                  <th scope="row" class="columna-color-criterios">Ponderación</th>
-                  <th scope="row" class="columna-color-criterios">Puntos evaluados</th>
-                </tr>
-              <tbody v-cloak>
-                <tr v-for="(criterio,fila) in criteriosDinamicasSC" v-show="equipo_score">
-                  <!--<td v-show="fila===0" rowspan="3" class="text-center align-middle" style="background:#e9ecef; font-size:0.8em; max-width:45px;"> <label class="rotando" style="min-width:200px;height:10px">Valor y Sustentable</label></td>
-                                        <td v-show="fila==3" rowspan="4" class="text-center align-middle" style=" background:#e9ecef;font-size:0.8em; max-width:45px;"> <label class="rotando " style="min-width:200px;height:10px"> Social</label></td>
-                                        <td v-show="fila==7" rowspan="3" class="text-center align-middle" style="background:#e9ecef;font-size:0.8em; max-width:45px;"><label class="rotando" style="min-width:200px; height:10px">Mejora Continua</label></td>-->
-                  <td scope="col" class="text-start ps-2" :class="puntosEvaluacion[criterio.id_criterios] ||  puntosEvaluacion[criterio.id_criterios]===0 ? 'columna-color-criterios':''">{{criterio.nombre}}</td>
-                  <!--<td>
-                                        <label v-show="fila==0">#</label>
-                                            <label v-show="fila==1">Kg.</label>
-                                            <label v-show="fila==2">%</label>
-                                            <label v-show="fila==3">#</label>
-                                            <label v-show="fila==4">#</label>
-                                            <label v-show="fila==5">#</label>
-                                            <label v-show="fila==6">#</label>
-                                            <label v-show="fila==7">%</label>
-                                            <label v-show="fila==8">#</label>
-                                            <label v-show="fila==9">%</label>
-                                        </td>-->
-                  <!--Columna Valor Actual-->
-                  <td class="middle-center" :class="puntosEvaluacion[criterio.id_criterios] || puntosEvaluacion[criterio.id_criterios]===0 ? 'columna-color-una':''">
-
-                    <label v-if="criterio.tipo!='Input' && sumasDinamicasSC.some(elemento=>elemento.id_criterios==criterio.id_criterios && elemento.suma!='NaN')">
-                      {{sumasDinamicasSC.filter(elemento=>elemento.id_criterios==criterio.id_criterios).map(elemento=>elemento.suma)[0]}}
-                    </label>
-                    <label v-else-if="criterio.tipo!='Input' && criterio.id_criterios!=10 ">
-                      <span class="badge bg-danger text-white">Sin valores en gráfica</span>
-                    </label>
-                    <input
-                      class="text-center"
-                      v-show="criterio.tipo=='Input'"
-                      v-model="inputValorActual[criterio.id_criterios]"
-                      @keyup.enter="guardarDatoScoreCard(criterio.id_criterios, $event)"
-                      :disabled="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable"
-                      :class="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable ? 'color-disabled' : ''">
-                    </input>
-                    <label v-if="criterio.id_criterios==10">{{asistenciaSC}}</label><!--10 es el id cumplimiento de proyecto en la tabla de la BD-->
-                  </td>
-                  <!--Columna Puntos Obtenidos-->
-                  <td :class="puntosEvaluacion[criterio.id_criterios] ||  puntosEvaluacion[criterio.id_criterios]===0 ? 'columna-color-una':''">
-                    <label v-if="puntosCriterios.some(elemento=>elemento.id_criterios==criterio.id_criterios)">
-                      <label v-if="puntosCriterios.some(elemento=>elemento.id_criterios==criterio.id_criterios && elemento.puntos !== null && elemento.puntos !== undefined)">
-                        {{puntosCriterios.filter(elemento=>elemento.id_criterios==criterio.id_criterios).map(elemento=>elemento.puntos)[0]}}
-                      </label>
-                      <label v-else>
-                        <span class="badge bg-warning text-dark">Sin rango en ponderacion</span>
-                      </label>
-                    </label>
-                    <label v-if="criterio.tipo=='Input' && inputValorActual[criterio.id_criterios]!=null && puntosObtenidos.some(elemento => elemento.id_criterios == criterio.id_criterios)">
-                      <label>
-                        {{puntosObtenidos.filter(elementos=>elementos.id_criterios==criterio.id_criterios).map(puntos=>puntos.puntos)[0]}}
-                      </label>
-                    </label>
-                    <label v-if="criterio.tipo=='Input' && inputValorActual[criterio.id_criterios]!=null && puntosObtenidos.filter(elementos=>elementos.id_criterios==criterio.id_criterios)">
-                      <label v-cloak v-if="!puntosObtenidos.filter(elementos=>elementos.id_criterios==criterio.id_criterios).map(puntos=>puntos.puntos)[0] && puntosObtenidos.filter(elementos=>elementos.id_criterios==criterio.id_criterios).map(puntos=>puntos.puntos)[0]!=0">
-                        <span class="badge bg-warning text-dark">Sin rango en ponderacion</span>
-                      </label>
-                    </label>
-                    <label v-if=" criterio.tipo=='Input' && inputValorActual[criterio.id_criterios]==null">
-                      <span class="badge bg-dark">Coloque valor actual</span>
-                    </label>
-
-                    <div v-if="criterio.id_criterios==10">{{asistenciaPuntosCumplimiento}}</div>
-                    <div v-if="criterio.id_criterios==10 && asistenciaPuntosCumplimiento===undefined">
-                      <span class="badge bg-warning text-bg-warning">Sin rango en ponderación</span>
-                    </div>
-                  </td>
-                  <!--Columna Ponderacion-->
-                  <td :class="puntosEvaluacion[criterio.id_criterios] || puntosEvaluacion[criterio.id_criterios]===0 ? 'columna-color-una':''">
-                    <label v-show="fila==(criteriosDinamicasSC.length-1)-((criteriosDinamicasSC.length-1)-fila)" class="text-primary">
-                      <!--<button v-show="inputPonderacionSC!==(criteriosDinamicasSC.length-1)-((criteriosDinamicasSC.length-1)-fila)" @click="activarInput(fila)" class="btn-input" :disabled = "esLider == 'ColaboradorLider'" :class = "esLider == 'ColaboradorLider' ? 'color-disabled':'' ">{{inputColumnaPonderacion[criterio.id_criterios]}}</button>-->
-                      <input
-                        @keyup.enter="guardarDatoScoreCard(criterio.id_criterios, $event)"
-                        v-model="inputColumnaPonderacion[criterio.id_criterios]"
-                        class="text-center"
-                        :disabled="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable"
-                        :class="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable ? 'color-disabled' : ''">
-                      </input>
-                    </label>
-                  </td>
-                  <td :class="puntosEvaluacion[criterio.id_criterios]>=0 ? 'columna-color-cuatro':''"><!--Puntos Evaluados-->
-                    {{puntosEvaluacion[criterio.id_criterios]}}
-                  </td>
-                </tr>
-                <tr>
-                  <td class="border border-end-0 border-top-0 border-white" colspan="4"></td>
-                  <td :class="{ 'fw-bold columna-color-criterios': puntosEvaluacion.length>0}">
-                    {{isNaN(totalSC) || totalSC==0  ? "TOTAL" : totalSC}}
-                  </td>
-                  <!--1904371-->
-                </tr>
-              </tbody>
-            </table>
-            <?php if ($_SESSION['tipo_acceso'] == 'ColaboradorLider') { ?>
-
-
-              <div id="opciones" style="min-height:5vh; max-height:5vh;" class=" d-flex align-items-center justify-content-center ">
-                <div class="row text-center mb-2 d-flex justify-content-center align-items-center">
-                  <div v-if="seguimiento==false" @click="redireccionar('Atras')" class="btn_principal_coloborador text-center col-12 d-flex align-items-center justify-content-center" style="cursor: pointer">
-                    <div> <img src="img/app_atras.png" class="img-fluid" alt="..." style=" width: 50px;"></div>
-                  </div>
-                  <!-- <div v-else @click="seguimiento=false" class="btn_principal_coloborador text-center col-12 d-flex align-items-center justify-content-center" style="cursor: pointer">
-                                            <div> <img src="img/app_atras.png" class="img-fluid" alt="..." style=" width: 50px;"></div>
-                                        </div> -->
-                </div>
+      <div v-if="ventana=='ScoreCard'" class="ui-vista">
+        <div class="sc-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-clipboard-data-fill"></i>
+                  Evaluación ScoreCard
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Selecciona el equipo, año y mes para consultar o capturar el puntuaje mensual
+                </span>
               </div>
 
+              <div v-if="equipo_score != ''" class="sc-meta-badges">
+                <span class="ui-badge ui-badge-neutro">{{ equipo_score.split('<->')[2] }}</span>
+                <span class="ui-badge ui-badge-rojo">{{ equipo_score.split('<->')[3] }}</span>
+                <template v-if="anio_score != '' && mes_score != ''">
+                  <span v-if="nombrePonderacionAsignada != ''" class="ui-badge ui-badge-verde">
+                    <i class="bi bi-sliders me-1"></i> {{ nombrePonderacionAsignada }}
+                  </span>
+                  <span v-else class="ui-badge ui-badge-rojo">
+                    <i class="bi bi-exclamation-circle-fill me-1"></i> Sin ponderación asignada
+                  </span>
+                </template>
+              </div>
+            </div>
 
-            <?php } else { ?>
+            <div class="ui-card-body">
+              <div class="sc-filtros-grid">
+                <div class="ui-campo">
+                  <label class="ui-label">Equipo EAD</label>
+                  <select class="ui-select" v-model="equipo_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
+                    <?php if ($_SESSION['tipo_acceso'] == 'ColaboradorLider' || $_SESSION['tipo_acceso'] == 'Supervisor') { ?>
+                      <option v-for="equipos in consultaEAD" :key="equipos.id" :value="equipos.id+'<->'+equipos.nombre_ead+'<->'+equipos.planta+'<->'+equipos.area+'<->'+equipos.id_ponderacion">
+                        {{ equipos.nombre_ead }}
+                      </option>
+                    <?php } else { ?>
+                      <option value="" disabled>Seleccione equipo...</option>
+                      <option v-for="equipos in consultaEAD" :key="equipos[0].id" :value="equipos[0].id+'<->'+equipos[0].nombre_ead+'<->'+equipos[0].planta+'<->'+equipos[0].area+'<->'+equipos[0].id_ponderacion">
+                        {{ equipos[0].nombre_ead }}
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
 
-            <?php } ?>
+                <div class="ui-campo">
+                  <label class="ui-label">Año</label>
+                  <select class="ui-select" v-model="anio_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
+                    <option disabled default value="">Seleccione año...</option>
+                    <option v-for="anio in anios" :key="anio" :value="anio">{{ anio }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Mes</label>
+                  <select class="ui-select" v-model="mes_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
+                    <option disabled default value="">Seleccione mes...</option>
+                    <option v-for="mes in meses" :key="mes" :value="mes">{{ mes }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <div v-if="equipo_score != '' && equipo_score.split('<->')[4] == ''" class="sc-alerta-banner warning">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>Este equipo no cuenta con una ponderación asignada actualmente.</span>
+          </div>
+
+          <div
+            v-if="equipo_score != '' && anio_score != '' && mes_score != '' && criteriosDinamicasSC.length > 0"
+            class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-table"></i>
+                  Matriz de Criterios - {{ equipo_score.split('<->')[1] }}
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Periodo: <strong>{{ mes_score }} {{ anio_score }}</strong>
+                </span>
+              </div>
+
+              <div class="sc-meta-badges">
+                <span
+                  class="sc-total-pill"
+                  :class="{ 'meta-lograda': !isNaN(totalSC) && Number(totalSC) >= 850 }">
+                  {{ isNaN(totalSC) || totalSC == 0 ? 'TOTAL: 0' : 'TOTAL: ' + totalSC }}
+                </span>
+              </div>
+            </div>
+
+            <div class="sc-ayuda-bar">
+              <span>
+                <i class="bi bi-info-circle-fill text-primary me-1"></i>
+                En los campos editables escribe el valor y presiona <strong>Enter</strong> para guardar.
+              </span>
+              <span v-if="nombrePonderacionAsignada != ''">
+                Ponderación aplicada : <strong>{{ nombrePonderacionAsignada }}</strong>
+              </span>
+            </div>
+
+            <div class="ui-tabla-scroll">
+              <table class="ui-tabla sc-tabla">
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th class="centrado" style="width: 190px;">Valor actual</th>
+                    <th class="centrado" style="width: 210px;">Puntos obtenidos</th>
+                    <th class="centrado" style="width: 170px;">Ponderación</th>
+                    <th class="centrado" style="width: 175px;">Puntos evaluados</th>
+                  </tr>
+                </thead>
+                <tbody v-cloak>
+                  <tr
+                    v-for="(criterio, fila) in criteriosDinamicasSC"
+                    :key="criterio.id_criterios || fila"
+                    v-show="equipo_score"
+                    :class="{ 'sc-fila-evaluada': puntosEvaluacion[criterio.id_criterios] || puntosEvaluacion[criterio.id_criterios] === 0 }">
+
+                    <td data-label="Criterio" class="ui-tabla-destacado">
+                      {{ criterio.nombre }}
+                    </td>
+
+                    <td data-label="Valor actual" class="centrado">
+                      <span
+                        v-if="criterio.tipo != 'Input' && sumasDinamicasSC.some(elemento => elemento.id_criterios == criterio.id_criterios && elemento.suma != 'NaN')"
+                        class="sc-valor-pill">
+                        {{ sumasDinamicasSC.filter(elemento => elemento.id_criterios == criterio.id_criterios).map(elemento => elemento.suma)[0] }}
+                      </span>
+
+                      <span
+                        v-else-if="criterio.tipo != 'Input' && criterio.id_criterios != 10"
+                        class="ui-badge ui-badge-rojo">
+                        Sin valores en gráfica
+                      </span>
+
+                      <input
+                        v-show="criterio.tipo == 'Input'"
+                        v-model="inputValorActual[criterio.id_criterios]"
+                        @keyup.enter="guardarDatoScoreCard(criterio.id_criterios, $event)"
+                        :disabled="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable"
+                        :class="['sc-input', ((esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable) ? 'sc-input-disabled color-disabled' : '']"
+                        placeholder="0" />
+
+                      <span v-if="criterio.id_criterios == 10" class="sc-valor-pill asistencia">
+                        {{ asistenciaSC }}%
+                      </span>
+                    </td>
+
+                    <td data-label="Puntos obtenidos" class="centrado">
+                      <template v-if="puntosCriterios.some(elemento => elemento.id_criterios == criterio.id_criterios)">
+                        <span
+                          v-if="puntosCriterios.some(elemento => elemento.id_criterios == criterio.id_criterios && elemento.puntos !== null && elemento.puntos !== undefined)"
+                          class="sc-puntos-obtenidos">
+                          {{ puntosCriterios.filter(elemento => elemento.id_criterios == criterio.id_criterios).map(elemento => elemento.puntos)[0] }}
+                        </span>
+                        <span v-else class="sc-badge-warn">
+                          Sin rango en ponderación
+                        </span>
+                      </template>
+
+                      <template v-if="criterio.tipo == 'Input' && inputValorActual[criterio.id_criterios] != null && puntosObtenidos.some(elemento => elemento.id_criterios == criterio.id_criterios)">
+                        <span
+                          v-if="puntosObtenidos.filter(elementos => elementos.id_criterios == criterio.id_criterios).map(puntos => puntos.puntos)[0] || puntosObtenidos.filter(elementos => elementos.id_criterios == criterio.id_criterios).map(puntos => puntos.puntos)[0] === 0"
+                          class="sc-puntos-obtenidos">
+                          {{ puntosObtenidos.filter(elementos => elementos.id_criterios == criterio.id_criterios).map(puntos => puntos.puntos)[0] }}
+                        </span>
+                        <span v-else class="sc-badge-warn">
+                          Sin rango en ponderación
+                        </span>
+                      </template>
+
+                      <span
+                        v-if="criterio.tipo == 'Input' && inputValorActual[criterio.id_criterios] == null"
+                        class="sc-badge-dark">
+                        Coloque valor actual
+                      </span>
+
+                      <template v-if="criterio.id_criterios == 10">
+                        <span v-if="asistenciaPuntosCumplimiento !== undefined" class="sc-puntos-obtenidos">
+                          {{ asistenciaPuntosCumplimiento }}
+                        </span>
+                        <span v-else class="sc-badge-warn">
+                          Sin rango en ponderación
+                        </span>
+                      </template>
+                    </td>
+
+                    <td data-label="Ponderación" class="centrado">
+                      <input
+                        v-show="fila == (criteriosDinamicasSC.length - 1) - ((criteriosDinamicasSC.length - 1) - fila)"
+                        @keyup.enter="guardarDatoScoreCard(criterio.id_criterios, $event)"
+                        v-model="inputColumnaPonderacion[criterio.id_criterios]"
+                        :disabled="(esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable"
+                        :class="['sc-input', ((esLider == 'ColaboradorLider' || hayPonderacion) && !esMesAnteriorEditable) ? 'sc-input-disabled color-disabled' : '']"
+                        placeholder="0" />
+                    </td>
+
+                    <td data-label="Puntos evaluados" class="centrado">
+                      <span
+                        v-if="puntosEvaluacion[criterio.id_criterios] >= 0"
+                        class="sc-puntos-evaluados">
+                        {{ puntosEvaluacion[criterio.id_criterios] }}
+                      </span>
+                      <span v-else style="color: #94a3b8; font-weight: 600;">—</span>
+                    </td>
+                  </tr>
+
+                  <tr class="sc-fila-total">
+                    <td colspan="4" class="sc-total-vacio sc-total-label">
+                      Puntaje Total ScoreCard
+                    </td>
+                    <td data-label="Puntaje Total" class="centrado">
+                      <span
+                        class="sc-total-pill"
+                        :class="{ 'meta-lograda': !isNaN(totalSC) && Number(totalSC) >= 850 }">
+                        {{ isNaN(totalSC) || totalSC == 0 ? 'TOTAL' : totalSC }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            v-else-if="equipo_score != '' && anio_score != '' && mes_score != ''"
+            class="estado-vacio">
+            <i class="bi bi-clipboard-x"></i>
+            <h6>No hay criterios de ScoreCard para este periodo</h6>
+            <small>Verifica que el equipo tenga una ponderación asignada o registros guardados en {{ mes_score }} {{ anio_score }}.</small>
+          </div>
+
+          <div v-else class="estado-vacio">
+            <i class="bi bi-clipboard-data"></i>
+            <h6>Selecciona los filtros superiores para consultar el ScoreCard</h6>
+            <small>Elige un Equipo EAD, el Año y el Mes correspondiente.</small>
+          </div>
+
+          <?php if ($_SESSION['tipo_acceso'] == 'ColaboradorLider') { ?>
+            <div v-if="seguimiento == false" class="sc-footer-atras">
+              <div
+                @click="redireccionar('Atras')"
+                class="btn_principal_coloborador d-flex align-items-center justify-content-center"
+                style="cursor: pointer"
+                title="Regresar">
+                <img src="img/app_atras.png" class="img-fluid" alt="Atrás" style="width: 50px;">
+              </div>
+            </div>
+          <?php } ?>
         </div>
-      </div> <!--FIN SCORECARD-->
+      </div>
       <!--////////////////////////////////////////////////////////////////-->
 
       <!--/// VENTANA PUNTOS ///////////////////////////////////////-->
