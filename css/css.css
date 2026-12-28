@@ -6960,3 +6960,254 @@ input[type="number"].graf-input-dia.disabled-class {
     display: none;
   }
 }
+
+/* PUNTOS */
+.pts-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.pts-filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 340px));
+  gap: 1rem;
+  align-items: end;
+}
+
+.pts-filtros-grid .ui-campo {
+  margin-bottom: 0;
+}
+
+.pts-meta-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pts-tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 68vh;
+}
+
+.pts-tabla {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.pts-tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: #8b0f0f;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.8rem 0.55rem;
+  border-bottom: 2px solid #630a0a;
+  white-space: nowrap;
+}
+
+.pts-tabla thead th.pts-col-num,
+.pts-tabla tbody td.pts-col-num {
+  width: 46px;
+  min-width: 46px;
+  text-align: center;
+}
+
+.pts-tabla thead th.pts-col-ead,
+.pts-tabla tbody td.pts-col-ead {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 195px;
+  text-align: left;
+  padding-left: 0.9rem;
+  border-right: 2px solid #e2e8f0;
+}
+
+.pts-tabla thead th.pts-col-ead {
+  z-index: 4;
+  background-color: #630a0a;
+  border-right-color: #4c0505;
+}
+
+.pts-tabla tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.pts-tabla tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.pts-tabla tbody tr:hover {
+  background-color: #fef2f2;
+}
+
+.pts-tabla tbody td {
+  padding: 0.65rem 0.5rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.pts-tabla tbody td.pts-col-ead {
+  background-color: #fafbfc;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.pts-tabla tbody tr:nth-child(even) td.pts-col-ead {
+  background-color: #fef2f2;
+}
+
+.pts-tabla tbody tr:hover td.pts-col-ead {
+  background-color: #fef2f2;
+}
+
+.pts-score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 0.24rem 0.55rem;
+  border-radius: 0.78rem;
+  font-weight: 700;
+}
+
+.pts-score-pill.meta {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86cfac;
+}
+
+.pts-score-pill.normal {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.pts-vacio-guion {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.pts-tabla tbody tr.pts-fila-resumen {
+  background-color: #f8fafc !important;
+  border-top: 2px solid #cbd5e1;
+}
+
+.pts-tabla tbody tr.pts-fila-resumen td {
+  padding: 0.75rem 0.45rem;
+  vertical-align: top;
+}
+
+.pts-tabla tbody tr.pts-fila-resumen td.pts-col-ead {
+  background-color: #f8fafc !important;
+  vertical-align: middle;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.pts-resumen-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.45rem 0.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.pts-resumen-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pts-resumen-linea strong {
+  color: #1e293b;
+}
+
+.pts-bateo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.15rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.pts-bateo-pill.alto {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.pts-bateo-pill.medio {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.pts-bateo-pill.bajo {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.pts-control-minimo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pts-control-minimo label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.pts-control-minimo .ui-select {
+  width: 105px;
+  height: 34px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pts-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .pts-filtros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pts-canvas-wrapper {
+    height: 300px;
+    padding: 0.85rem;
+  }
+}
