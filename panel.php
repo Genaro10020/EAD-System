@@ -4116,118 +4116,194 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
         </div>
       </div>
       <!--////////////////////////////////////////////////////////////////-->
+      <div v-if="ventana=='Puntos'" class="ui-vista">
+        <div class="pts-layout">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-trophy-fill"></i>
+                  Cumplimiento y Puntos (Bateo)
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Consulta el puntaje mensual de los equipos EAD, el porcentaje de bateo y el cumplimiento por proyecto.
+                </span>
+              </div>
 
-      <!--/// VENTANA PUNTOS ///////////////////////////////////////-->
-      <!--73491-->
-      <div v-if="ventana=='Puntos'" class="row" style="font-size:0.9em"> <!--bloque PUNTOS-->
-        <div class="d-flex justify-content-center pt-3 text-center">
-          <div>
-            <span class="mx-2">Área: </span>
-            <select v-model="select_area" @change="consultarCumplimientoScorecard()">
-              <option disabled default value="">Seleccione</option>
-              <option v-for="area in areas" :value="area.id">{{area.nombre}}</option>
-            </select>
+              <div v-if="select_area != '' && anio_bateo != ''" class="pts-meta-badges">
+                <span class="ui-badge ui-badge-neutro">Año: {{ anio_bateo }}</span>
+                <span class="ui-badge ui-badge-rojo">
+                  {{ Object.keys(cumplimiento_scorecard).length }} equipos
+                </span>
+              </div>
+            </div>
+
+            <div class="ui-card-body">
+              <div class="pts-filtros-grid">
+                <div class="ui-campo">
+                  <label class="ui-label">Área</label>
+                  <select class="ui-select" v-model="select_area" @change="consultarCumplimientoScorecard()">
+                    <option disabled default value="">Seleccione área...</option>
+                    <option v-for="area in areas" :key="area.id" :value="area.id">{{ area.nombre }}</option>
+                  </select>
+                </div>
+
+                <div style="display: none;">
+                  <label class="ui-label">Mes</label>
+                  <select class="ui-select" v-model="mes_bateo" @change="consultarCumplimientoScorecard()">
+                    <option default value="">Todos...</option>
+                    <option v-for="mes in meses" :key="mes" :value="mes">{{ mes }}</option>
+                  </select>
+                </div>
+
+                <div class="ui-campo">
+                  <label class="ui-label">Año</label>
+                  <select class="ui-select" v-model="anio_bateo" @change="consultarCumplimientoScorecard()">
+                    <option disabled default value="">Seleccione año...</option>
+                    <option v-for="anio in anios" :key="anio" :value="anio">{{ anio }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
-          <div style="display:none">
-            <span class="mx-2">Mes: </span>
-            <select v-model="mes_bateo" @change="consultarCumplimientoScorecard()">
-              <option default value="">Todos...</option>
-              <option v-for="mes in meses" :value="mes">{{mes}}</option>
-            </select>
-          </div>
-          <div>
-            <span class="mx-2">Año: </span>
-            <select v-model="anio_bateo" @change="consultarCumplimientoScorecard()">
-              <option disabled default value="">Seleccione...</option>
-              <option v-for="anio in anios" :value="anio">{{anio}}</option>
-            </select>
-          </div>
-          <!--     <div>
-                            <span class="mx-2">Mes: </span>
-                            <select v-model="mes_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-                                <option disabled default value="">Seleccione...</option>
-                                <option v-for="mes in meses" :value="mes">{{mes}}</option>
-                            </select>
-                        </div>-->
-          <!--<div>
-                            <span class="mx-2">Ponderacion: </span>
-                            <select v-model="ponderacion_score" @change="consultarSeguimientoAsistencia(), consultarScoreCard()">
-                                <option disabled default value="">Seleccione...</option>
-                                <option v-for="ponderacion in listaPonderaciones" :value="ponderacion.id">{{ponderacion.ponderacion}}</option>
-                            </select>
-                        </div>-->
-        </div>
-        <div class="col-12 d-flex">
-          <div class="col-12 d-flex flex-column justify-content-center align-items-center">
-            <div class="scroll-w">
-              <table style="max-width:1400px; min-width:1200px" class="mt-2 table table-bordered border-dark table-striped table-hover text-center">
+
+          <div v-if="Object.keys(cumplimiento_scorecard).length > 0" class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-table"></i>
+                  Matriz de Cumplimiento ScoreCard — {{ anio_bateo }}
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Los equipos que alcanzan <strong>850 puntos o más</strong> cuentan como ganadores del mes.
+                </span>
+              </div>
+
+              <div class="pts-meta-badges">
+                <span class="ui-badge ui-badge-verde">Meta: ≥ 850 pts</span>
+              </div>
+            </div>
+
+            <div class="pts-tabla-scroll">
+              <table class="pts-tabla">
                 <thead>
                   <tr>
-                    <th scope="row" style="color:white; background:lightslategrey">#</th>
-                    <th scope="row" style="color:white; background:lightslategrey">EAD</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Enero</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Febrero</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Marzo</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Abril</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Mayo</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Junio</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Julio</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Agosto</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Septiembre</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Octubre</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Noviembre</th>
-                    <th scope="row" style="color:white; background:lightslategrey">Diciembre</th>
+                    <th class="pts-col-num">#</th>
+                    <th class="pts-col-ead">EAD</th>
+                    <th>Enero</th>
+                    <th>Febrero</th>
+                    <th>Marzo</th>
+                    <th>Abril</th>
+                    <th>Mayo</th>
+                    <th>Junio</th>
+                    <th>Julio</th>
+                    <th>Agosto</th>
+                    <th>Septiembre</th>
+                    <th>Octubre</th>
+                    <th>Noviembre</th>
+                    <th>Diciembre</th>
                   </tr>
+                </thead>
                 <tbody>
-
-                  <tr v-for="(cumplimiento,indexNombre,index) in cumplimiento_scorecard">
-                    <td>{{index+1}}</td>
-                    <td class="text-start">{{indexNombre}}</td>
+                  <tr v-for="(cumplimiento, indexNombre, index) in cumplimiento_scorecard" :key="indexNombre">
+                    <td class="pts-col-num ui-tabla-num">{{ index + 1 }}</td>
+                    <td class="pts-col-ead">{{ indexNombre }}</td>
                     <td v-for="i in 12" :key="i">
-                      <span v-if="getPuntosPorMes(cumplimiento, i) >= 850" class="badge bg-success w-100">
+                      <span
+                        v-if="getPuntosPorMes(cumplimiento, i) !== '' && getPuntosPorMes(cumplimiento, i) >= 850"
+                        class="pts-score-pill meta">
                         {{ getPuntosPorMes(cumplimiento, i) }}
                       </span>
-                      <span v-else>
+                      <span
+                        v-else-if="getPuntosPorMes(cumplimiento, i) !== ''"
+                        class="pts-score-pill normal">
                         {{ getPuntosPorMes(cumplimiento, i) }}
                       </span>
+                      <span v-else class="pts-vacio-guion">—</span>
                     </td>
                   </tr>
-                  <tr v-if="Object.keys(cumplimiento_scorecard).length > 0">
-                    <td></td>
-                    <td></td>
-                    <td class="text-start" v-for="i in 12" :key="i">
-                      <!--<span class="badge bg-success w-100" v-if="cumplimiento[indexNombre][i-1] && cumplimiento[indexNombre][i-1].puntos>850 && cumplimiento[indexNombre][i-1].mes===i">{{cumplimiento[i-1].puntos}}</span>-->
-                      <label v-if="porcentajeArribaDe850[i] !== undefined">
-                        Total Equipos: <label v-if="equiposPorMes[i]"><b>{{equiposPorMes[i]}}</b></label><br>
-                        Ganadores (Mes {{ i }}): <b>{{ equiposConMasDe850[i] ?? 0 }}</b><br>
-                        % de bateo (Mes {{ i }}):
-                        <b>
-                          <label
-                            :class="{
-                                                                    'text-success': porcentajeArribaDe850[i] > 50,
-                                                                    'text-warning': porcentajeArribaDe850[i] === 50,
-                                                                    'text-danger': porcentajeArribaDe850[i] < 50
-                                                                }">
-                            {{ porcentajeArribaDe850[i] }}
-                          </label>
-                        </b>
-                      </label>
+
+                  <tr class="pts-fila-resumen">
+                    <td class="pts-col-num"></td>
+                    <td class="pts-col-ead">Resumen Mensual</td>
+                    <td v-for="i in 12" :key="'res-' + i">
+                      <div v-if="porcentajeArribaDe850[i] !== undefined" class="pts-resumen-box">
+                        <div class="pts-resumen-linea">
+                          <span>Equipos:</span>
+                          <strong>{{ equiposPorMes[i] || 0 }}</strong>
+                        </div>
+                        <div class="pts-resumen-linea">
+                          <span>Ganadores:</span>
+                          <strong>{{ equiposConMasDe850[i] ?? 0 }}</strong>
+                        </div>
+                        <span
+                          class="pts-bateo-pill"
+                          :class="{
+                            'alto': Number(porcentajeArribaDe850[i]) > 50,
+                            'medio': Number(porcentajeArribaDe850[i]) === 50,
+                            'bajo': Number(porcentajeArribaDe850[i]) < 50
+                          }">
+                          {{ porcentajeArribaDe850[i] }}%
+                        </span>
+                      </div>
+                      <span v-else class="pts-vacio-guion">—</span>
                     </td>
                   </tr>
                 </tbody>
-                </thead>
               </table>
             </div>
-            <div class="flex-column col-12 justify-content-center align-items-center">
-              <hr style="border: none; border-top: 2px solid #ccc; margin: 10px 0;">
-              <canvas class="p-5" id="canvaBateo"></canvas>
+          </div>
+
+          <div v-else class="estado-vacio">
+            <i class="bi bi-trophy"></i>
+            <h6 v-if="select_area == '' || anio_bateo == ''">
+              Selecciona un Área y un Año para consultar el cumplimiento
+            </h6>
+            <h6 v-else>
+              No se encontraron registros de ScoreCard para esta selección
+            </h6>
+            <small>Elige los filtros superiores para visualizar la tabla y las gráficas de bateo.</small>
+          </div>
+
+          <div v-show="Object.keys(cumplimiento_scorecard).length > 0" class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-bar-chart-fill"></i>
+                  Indicador de Éxito ScoreCard
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Porcentaje mensual de equipos que alcanzaron o superaron los 850 puntos.
+                </span>
+              </div>
+              <span class="ui-badge ui-badge-neutro">{{ anio_bateo }}</span>
             </div>
 
-            <div class="flex-column col-12 justify-content-center align-items-center">
-              <div v-if="select_area != '' && anio_bateo != ''">
-                <hr style="border: none; border-top: 2px solid #ccc; margin: 10px 0;">
-                <label style="margin-top: 30px" for="minimo">Nivel mínimo de cumplimiento: </label>
-                <select v-model.number="minimoCumplimiento" @change="consultarAlFondo()" class="custom-select" name="minimo" id="minimo">
+            <div class="pts-canvas-wrapper">
+              <canvas id="canvaBateo"></canvas>
+            </div>
+          </div>
+
+          <div v-show="select_area != '' && anio_bateo != ''" class="ui-card ui-card-neutra">
+            <div class="ui-card-header">
+              <div>
+                <h6 class="ui-card-titulo">
+                  <i class="bi bi-graph-up"></i>
+                  Porcentaje de Bateo por Proyecto
+                </h6>
+                <span style="font-size: 0.78rem; color: #64748b;">
+                  Cumplimiento global por meses cerrados y semanas activas.
+                </span>
+              </div>
+
+              <div class="pts-control-minimo">
+                <label for="minimo">Nivel mínimo:</label>
+                <select
+                  v-model.number="minimoCumplimiento"
+                  @change="consultarAlFondo()"
+                  class="ui-select"
+                  name="minimo"
+                  id="minimo">
                   <option value="70">70%</option>
                   <option value="75">75%</option>
                   <option value="80">80%</option>
@@ -4235,15 +4311,14 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                   <option value="90">90%</option>
                 </select>
               </div>
-              <canvas class="p-5" id="canvaCumplimientoProyectos"></canvas>
             </div>
-            <!-- <div class="flex-column col-12 justify-content-center align-items-center">
-                                
-                            </div>   -->
+
+            <div class="pts-canvas-wrapper">
+              <canvas id="canvaCumplimientoProyectos"></canvas>
+            </div>
           </div>
         </div>
       </div> <!--FIN PUNTOS-->
-
       <!--/////////////////////////////////////////////////COMPETENCIA AREA ////////////////////////////////////////////////////////////////////-->
       <div v-if="ventana=='Competencias'">
         <div class=" row col-12 text-center d-flex justify-content-center mt-2 ">
