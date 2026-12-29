@@ -3535,6 +3535,60 @@ const app = {
         });
       });
     },
+    resetearAvanceProyecto() {
+      this.seguimiento_completado = 0;
+
+      // PDCA
+      this.sumaFasesP = 0;
+      this.sumaFasesD = 0;
+      this.sumaFasesC = 0;
+      this.sumaFasesA = 0;
+      this.llevaP = 0;
+      this.llevaD = 0;
+      this.llevaC = 0;
+      this.llevaA = 0;
+      this.faltaP = 100;
+      this.faltaD = 100;
+      this.faltaC = 100;
+      this.faltaA = 100;
+
+      // DMAIC
+      this.sumaFasesMD = 0;
+      this.sumaFasesMM = 0;
+      this.sumaFasesMA = 0;
+      this.sumaFasesMI = 0;
+      this.sumaFasesMC = 0;
+      this.llevaMD = 0;
+      this.llevaMM = 0;
+      this.llevaMA = 0;
+      this.llevaMI = 0;
+      this.llevaMC = 0;
+      this.faltaMD = 100;
+      this.faltaMM = 100;
+      this.faltaMA = 100;
+      this.faltaMI = 100;
+      this.faltaMC = 100;
+
+      // GONHER
+      this.sumaFasesG = 0;
+      this.sumaFasesO = 0;
+      this.sumaFasesN = 0;
+      this.sumaFasesH = 0;
+      this.sumaFasesE = 0;
+      this.sumaFasesR = 0;
+      this.llevaG = 0;
+      this.llevaO = 0;
+      this.llevaN = 0;
+      this.llevaH = 0;
+      this.llevaE = 0;
+      this.llevaR = 0;
+      this.faltaG = 100;
+      this.faltaO = 100;
+      this.faltaN = 100;
+      this.faltaH = 100;
+      this.faltaE = 100;
+      this.faltaR = 100;
+    },
     porcetajeTotal() {
       let porcentaje = 0;
       switch (this.metodologia) {
