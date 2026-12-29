@@ -3902,6 +3902,7 @@ const app = {
             });
 
             this.seguimiento_session = registros;
+            this.resetearAvanceProyecto();
 
             if (this.seguimiento_session.length > 0) {
               let registroConNombre = this.seguimiento_session.find(
