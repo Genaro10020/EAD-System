@@ -113,25 +113,9 @@ function actualizarNombreProyectoActivo($id_equipo, $nombre_proyecto)
       return true;
     }
     return "Error al ejecutar: " . $stmt->error;
-  } else {
-    $fecha_actual = date('Y-m-d');
-    $vacio_json = "[]";
-    $cero = 0;
-    $metodologia_default = "";
-    $cerrado_default = "";
-
-    $insertar = "INSERT INTO gestion_sesiones (id_equipo, nombre_proyecto, fecha, metodologia, etapa, fase, ids_integrantes, asistencia, porcentaje_asistencia, proyecto_cerrado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt_ins = $conexion->prepare($insertar);
-    if (!$stmt_ins) {
-      return "Error al preparar inserción: " . $conexion->error;
-    }
-    $stmt_ins->bind_param("isssssssds", $id_equipo, $nombre_proyecto, $fecha_actual, $metodologia_default, $vacio_json, $vacio_json, $vacio_json, $vacio_json, $cero, $cerrado_default);
-    if ($stmt_ins->execute()) {
-      $stmt_ins->close();
-      return true;
-    }
-    return "Error al insertar: " . $stmt_ins->error;
   }
+
+  return false;
 }
 
 function actualizarRegistrosPorFecha($id_equipo, $nombre_proyecto, $anio, $periodo, $fecha_cierre, $ruta_vieja)
