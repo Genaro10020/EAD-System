@@ -1202,13 +1202,13 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                   placeholder="Nombre del proyecto"
                   :disabled="bloquear_nombre_proyecto && !editando_nombre_proyecto_sesion"
                   @keyup.enter="
-                                        editando_nombre_proyecto_sesion 
-                                            ? guardarNombreProyectoSesion() 
-                                            : (!bloquear_nombre_proyecto && select_session_equipo !== '' ? registrarNombreProyectoSesion() : null)
-                                    ">
+                    editando_nombre_proyecto_sesion
+                      ? guardarNombreProyectoSesion()
+                      : (seguimiento_session.length > 0 && !bloquear_nombre_proyecto && select_session_equipo !== '' ? registrarNombreProyectoSesion() : null)
+                  ">
 
                 <button
-                  v-if="!bloquear_nombre_proyecto && select_session_equipo !== ''"
+                  v-if="seguimiento_session.length > 0 && !bloquear_nombre_proyecto && select_session_equipo !== ''"
                   class="gs-btn-icono guardar"
                   type="button"
                   @click="registrarNombreProyectoSesion()"
@@ -1217,7 +1217,7 @@ if ($_SESSION['nombre'] && $_SESSION['tipo_acceso']) {
                 </button>
 
                 <button
-                  v-if="bloquear_nombre_proyecto && !editando_nombre_proyecto_sesion"
+                  v-if="seguimiento_session.length > 0 && bloquear_nombre_proyecto && !editando_nombre_proyecto_sesion"
                   class="gs-btn-icono editar"
                   type="button"
                   @click="habilitarEdicionNombreProyecto()"
