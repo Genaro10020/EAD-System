@@ -3590,6 +3590,12 @@ const app = {
       this.faltaR = 100;
     },
     porcetajeTotal() {
+      if (!this.seguimiento_session || this.seguimiento_session.length === 0) {
+        this.seguimiento_completado = 0;
+
+        return "0%";
+      }
+
       let porcentaje = 0;
       switch (this.metodologia) {
         case "PDCA":
