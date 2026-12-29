@@ -1116,6 +1116,14 @@ const app = {
         );
       }
 
+      if (!this.seguimiento_session || this.seguimiento_session.length === 0) {
+        return this.mostrarNotificacionToast(
+          "Sin registro",
+          "Debe existir al menos un registro de sesion para guardar el nombre del proyecto",
+          "warning",
+        );
+      }
+
       if (
         !this.nombre_proyecto_sesion ||
         this.nombre_proyecto_sesion.trim() === ""
