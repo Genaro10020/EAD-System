@@ -3725,6 +3725,15 @@ const app = {
       this.nombre_colaborador = texto.toUpperCase();
     },
     consultarEADXID() {
+      this.resetearAvanceProyecto();
+      this.seguimiento_session = [];
+      this.editando_nombre_proyecto_sesion = false;
+      this.bloquear_nombre_proyecto = false;
+      this.actualizar_session = false;
+      this.select_etapa = "";
+      this.fases_etapa = [];
+      this.fases_seleccionadas = [];
+
       if (this.select_session_equipo != "") {
         var id = this.select_session_equipo.split("<->")[0];
         this.planta_ead = this.select_session_equipo.split("<->")[2];
@@ -3791,6 +3800,9 @@ const app = {
       } else {
         this.EADIntegrantes = [];
         this.nombre_proyecto_sesion = "";
+        this.metodologia = "";
+        this.etapas = [];
+        this.existenDatosSesion = false;
       }
     },
     consultarAvanceEtapas() {
